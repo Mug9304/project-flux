@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Flux — Student Aeronautical Engineering Team</title>
+  <meta name="description" content="Project Flux: a student engineering team running six projects — STRATOS (MRAC rocket), SYNAPSE (robotic arm), PHASAR (flow-control splitter), CALIBER (sim/telemetry), FLOWTECH (wind tunnel), and CHRONOS (ARC rocket)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%234ff0c5' stroke-width='2.5'><rect x='2' y='2' width='44' height='44' rx='10'/><path d='M24 10.5 L34.5 33 H13.5 Z' stroke-linejoin='round'/><path d='M18 27.5 H30' stroke-linecap='round'/><circle cx='24' cy='27.5' r='2.7' fill='%234ff0c5' stroke='none'/></svg>" />
+
+  <!-- ===================================================================
+       PROJECT FLUX — single-file static site (no build step, no backend).
+       Open directly in a browser or via VS Code Live Server. Also deploys
+       as-is to GitHub Pages / Vercel.
+       Content sourced from SOURCE_BRIEF.md + Companion_Timeline_v1.md.
+       Navigation is a hash router (see <script> at the bottom); each
+       "page" is a <section class="view" id="view-NAME">.
+       =================================================================== -->
+  <style>
+  /* ---- Design tokens ---- */
+  :root{
+    --bg:#080b11; --bg-2:#0d131c; --bg-3:#131c28;
+    --line:#1e2a3a; --line-2:#2a3b52;
+    --text:#cdd6e2; --text-dim:#8a97a8; --text-mute:#6b7a8d;
+    --accent:#4ff0c5; --accent-2:#5aa8ff; --warn:#ffb454; --danger:#ff6b6b;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1120px; --radius:4px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
+    line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(79,240,197,0.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(79,240,197,0.025) 1px,transparent 1px);
+    background-size:48px 48px;background-position:center top;
+  }
+  img{max-width:100%;display:block;}
+  a{color:var(--accent-2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  h1,h2,h3,h4{font-family:var(--mono);font-weight:600;line-height:1.2;letter-spacing:-0.01em;color:#eef3f9;margin:0 0 0.5em;}
+  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .mono{font-family:var(--mono);}
+  .accent{color:var(--accent);}
+  .warn{color:var(--warn);}
+  .dim{color:var(--text-dim);}
+  .kicker{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;}
+
+  /* ---- Nav ---- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(8,11,17,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-weight:600;color:#fff;font-size:1.02rem;letter-spacing:0.02em;}
+  .brand:hover{text-decoration:none;}
+  .brand .logo{width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 0 10px rgba(79,240,197,0.28));}
+  .brand .logo svg{width:100%;height:100%;display:block;}
+  .brand .tag{color:var(--text-mute);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;}
+  .nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;}
+  .nav-links a{display:block;padding:8px 11px;color:var(--text-dim);font-family:var(--mono);font-size:0.78rem;letter-spacing:0.02em;border-radius:var(--radius);white-space:nowrap;}
+  .nav-links a:hover{color:var(--text);background:var(--bg-3);text-decoration:none;}
+  .nav-links a.active{color:var(--accent);}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:var(--radius);padding:8px 10px;font-family:var(--mono);cursor:pointer;}
+
+  /* ---- Views (router) ---- */
+  .view[hidden]{display:none;}
+
+  /* ---- Hero ---- */
+  .hero{padding:84px 0 64px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;left:50%;top:-20%;transform:translateX(-50%);width:900px;height:500px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(79,240,197,0.10),transparent 70%);}
+  .hero h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:0.3em;}
+  .hero .lede{font-size:clamp(1rem,2.2vw,1.2rem);color:var(--text-dim);max-width:660px;}
+  .hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+  .proj-hero{padding-bottom:36px;}
+  .proj-hero h1{font-size:clamp(2rem,6vw,3.5rem);margin-bottom:0.15em;letter-spacing:0.03em;}
+  .fulltitle{font-family:var(--mono);color:var(--accent);font-size:0.92rem;letter-spacing:0.03em;margin:0 0 16px;}
+
+  /* ---- Buttons ---- */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.85rem;letter-spacing:0.02em;padding:11px 20px;border-radius:var(--radius);cursor:pointer;border:1px solid var(--line-2);color:var(--text);background:var(--bg-3);transition:border-color .15s,color .15s,background .15s;}
+  .btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent);}
+  .btn-primary{background:var(--accent);color:#05221a;border-color:var(--accent);font-weight:600;}
+  .btn-primary:hover{background:#6df7d2;color:#05221a;border-color:#6df7d2;}
+
+  /* ---- Highlights strip ---- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .strip-item{padding:22px 24px;border-left:1px solid var(--line);}
+  .strip-item:first-child{border-left:none;}
+  .strip-item .label{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px;}
+  .strip-item .val{font-family:var(--mono);font-size:1.02rem;color:#eef3f9;}
+  .strip-item .val .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;box-shadow:0 0 10px var(--accent);}
+  .strip-item .val .dot.amber{background:var(--warn);box-shadow:0 0 10px var(--warn);}
+
+  /* ---- Sections ---- */
+  section.block{padding:64px 0;}
+  .section-head{margin-bottom:36px;max-width:760px;}
+  .section-head h2{font-size:clamp(1.5rem,3.5vw,2rem);}
+  .section-head p{color:var(--text-dim);margin:0;}
+
+  /* ---- Cards ---- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;position:relative;transition:border-color .15s,transform .15s;cursor:pointer;}
+  .card:hover{border-color:var(--line-2);transform:translateY(-2px);text-decoration:none;}
+  .card .idx{font-family:var(--mono);font-size:0.7rem;color:var(--text-mute);letter-spacing:0.15em;}
+  .card h3{font-size:1.2rem;margin:10px 0 4px;letter-spacing:0.02em;}
+  .card .role{font-family:var(--mono);font-size:0.74rem;color:var(--accent);margin-bottom:12px;}
+  .card p{color:var(--text-dim);font-size:0.92rem;margin:0 0 18px;flex:1;}
+  .card .go{font-family:var(--mono);font-size:0.82rem;color:var(--accent);}
+  .card:hover .go{text-decoration:underline;}
+
+  /* status pill */
+  .pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:1px solid var(--line-2);color:var(--text-dim);margin-bottom:14px;}
+  .pill .s{width:7px;height:7px;border-radius:50%;background:var(--warn);}
+  .pill.live .s{background:var(--accent);box-shadow:0 0 8px var(--accent);}
+  .pill.done .s{background:var(--accent-2);}
+  .pill.planned .s{background:var(--text-mute);}
+
+  /* ---- Panels / grid ---- */
+  .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start;}
+  .spec{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:0.88rem;}
+  .spec li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);}
+  .spec li:last-child{border-bottom:none;}
+  .spec .k{color:var(--text-mute);}
+  .spec .v{color:var(--text);text-align:right;}
+
+  /* ---- Photo placeholders ---- */
+  .photo-ph{border:1px dashed var(--line-2);border-radius:var(--radius);background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.012) 10px,rgba(255,255,255,0.012) 20px),var(--bg-3);display:grid;place-items:center;text-align:center;color:var(--text-mute);font-family:var(--mono);font-size:0.78rem;min-height:150px;padding:20px;letter-spacing:0.05em;}
+  .photo-ph span{display:block;margin-top:6px;color:var(--text-dim);}
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+
+  /* ---- Vertical timeline ---- */
+  .timeline{list-style:none;margin:0;padding:0;position:relative;}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .timeline li{position:relative;padding:0 0 26px 40px;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline .node{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);background:var(--bg);display:grid;place-items:center;}
+  .timeline .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--text-mute);}
+  .timeline li.done .node{border-color:var(--accent-2);}
+  .timeline li.done .node::after{background:var(--accent-2);}
+  .timeline li.current .node{border-color:var(--accent);box-shadow:0 0 12px rgba(79,240,197,0.4);}
+  .timeline li.current .node::after{background:var(--accent);}
+  .timeline .t-title{font-family:var(--mono);color:#eef3f9;font-size:0.97rem;}
+  .timeline .t-meta{font-family:var(--mono);font-size:0.72rem;color:var(--text-mute);letter-spacing:0.06em;text-transform:uppercase;}
+  .timeline .t-desc{color:var(--text-dim);font-size:0.9rem;margin-top:4px;}
+
+  /* ---- Competitions table ---- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
+  table.comp{width:100%;border-collapse:collapse;font-size:0.9rem;min-width:640px;}
+  table.comp th,table.comp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);}
+  table.comp thead th{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-mute);background:var(--bg-2);}
+  table.comp tbody tr:hover{background:var(--bg-2);}
+  table.comp td.date{font-family:var(--mono);color:var(--warn);white-space:nowrap;}
+  table.comp td.date.tbd{color:var(--text-mute);}
+  table.comp .proj-tag{font-family:var(--mono);font-size:0.66rem;padding:3px 8px;border-radius:100px;border:1px solid var(--line-2);color:var(--text-dim);white-space:nowrap;}
+
+  /* ---- Team ---- */
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .member{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:20px;}
+  .member .avatar{flex:0 0 84px;width:84px;height:84px;border-radius:var(--radius);border:1px dashed var(--line-2);background:var(--bg-3);display:grid;place-items:center;font-family:var(--mono);font-size:1.5rem;color:var(--accent);}
+  .member h3{font-size:1.1rem;margin:0 0 2px;}
+  .member .m-role{font-family:var(--mono);font-size:0.76rem;color:var(--accent);margin-bottom:8px;}
+  .member p{color:var(--text-dim);font-size:0.9rem;margin:0;}
+
+  /* ---- Contact / footer ---- */
+  .contact{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:40px;text-align:center;}
+  .contact h2{font-size:1.6rem;}
+  .contact p{color:var(--text-dim);max-width:520px;margin:0 auto 24px;}
+  .social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  footer.site{border-top:1px solid var(--line);background:var(--bg-2);margin-top:40px;}
+  .footer-inner{max-width:var(--maxw);margin:0 auto;padding:32px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .footer-inner .fbrand{font-family:var(--mono);color:var(--text);}
+  .footer-inner .fnote{font-family:var(--mono);font-size:0.75rem;color:var(--text-mute);}
+
+  .note{border-left:3px solid var(--warn);background:rgba(255,180,84,0.06);padding:12px 16px;font-family:var(--mono);font-size:0.8rem;color:var(--warn);border-radius:0 var(--radius) var(--radius) 0;margin:20px 0;}
+
+  /* ---- Responsive ---- */
+  @media (max-width:1040px){
+    .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:8px;display:none;}
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 14px;font-size:0.85rem;}
+    .nav-toggle{display:block;}
+    .cards{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:860px){
+    .grid-2{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .strip-grid{grid-template-columns:repeat(2,1fr);}
+    .strip-item{border-left:none;border-top:1px solid var(--line);}
+    .strip-item:nth-child(1),.strip-item:nth-child(2){border-top:none;}
+    .photo-grid{grid-template-columns:1fr 1fr;}
+    .contact{padding:28px 20px;}
+  }
+  @media (max-width:620px){
+    .cards{grid-template-columns:1fr;}
+    .strip-grid{grid-template-columns:1fr;}
+    .strip-item{border-left:none!important;border-top:1px solid var(--line);}
+    .strip-item:first-child{border-top:none;}
+    .member{flex-direction:column;}
+    .photo-grid{grid-template-columns:1fr;}
+  }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <span class="logo">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Project Flux">
+            <defs>
+              <linearGradient id="pf-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6df7d2"/><stop offset="1" stop-color="#4ea8ff"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="44" height="44" rx="10" stroke="url(#pf-grad)" stroke-width="2.5"/>
+            <path d="M24 10.5 L34.5 33 H13.5 Z" stroke="url(#pf-grad)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M18 27.5 H30" stroke="url(#pf-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="27.5" r="2.7" fill="url(#pf-grad)"/>
+          </svg>
+        </span>
+        <span>PROJECT&nbsp;FLUX <span class="tag">// ecosystem</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">MENU</button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#stratos">STRATOS</a></li>
+        <li><a href="#synapse">SYNAPSE</a></li>
+        <li><a href="#phasar">PHASAR</a></li>
+        <li><a href="#caliber">CALIBER</a></li>
+        <li><a href="#flowtech">FLOWTECH</a></li>
+        <li><a href="#chronos">CHRONOS</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================= -->
+  <!-- ===================== VIEW: HOME =========================== -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-home">
+    <header class="hero">
+      <div class="container">
+        <p class="kicker">Student Aeronautical Engineering Team</p>
+        <h1>We build things<br />that fly, sense, and move.</h1>
+        <p class="lede">
+          Project Flux is a student engineering team running six projects: two
+          rockets, a myoelectric robotic arm, an active-flow-control splitter, a
+          telemetry-and-simulation platform, and the wind tunnel that validates
+          them all. We design, build, fly, and analyze — end to end.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">Explore projects →</a>
+          <a class="btn" href="#timeline">Competition timeline</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Highlights strip — update as milestones pass -->
+    <div class="strip">
+      <div class="container" style="padding:0;">
+        <div class="strip-grid">
+          <div class="strip-item">
+            <div class="label">Next flight · STRATOS</div>
+            <div class="val"><span class="dot amber"></span>L1 cert · Aug 2, 2026</div>
+          </div>
+          <div class="strip-item">
+            <div class="label">Test infra · FLOWTECH</div>
+            <div class="val"><span class="dot amber"></span>Tunnel build · Aug 8–9</div>
+          </div>
+          <div class="strip-item">
+            <div class="label">SYNAPSE</div>
+            <div class="val"><span class="dot"></span>Phase 1 · hand build</div>
+          </div>
+          <div class="strip-item">
+            <div class="label">Next hard deadline</div>
+            <div class="val"><span class="dot amber"></span>Conrad · Oct 30</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <section class="block">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Mission</p>
+          <h2>One team, six projects, a shared engineering backbone.</h2>
+          <p>
+            We treat every project as a real engineering campaign: literature,
+            hand-derivation, simulation, bench prototype, flight/field test, and
+            published results. STRATOS is a controlled factorial rocket
+            experiment; CHRONOS is its competition sibling; SYNAPSE is a
+            biosignal-driven arm; PHASAR is active-flow-control research; CALIBER
+            is the software that turns flight data into calibrated models; and
+            FLOWTECH is the wind tunnel that grounds the aerodynamics in
+            measurement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project cards -->
+    <section class="block" id="projects" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Projects</p>
+          <h2>What we're building</h2>
+        </div>
+        <div class="cards">
+
+          <a class="card" href="#stratos">
+            <span class="pill live"><span class="s"></span>Pre-cert · flight Aug 2</span>
+            <span class="idx">PROJECT // 01</span>
+            <h3>S.T.R.A.T.O.S.</h3>
+            <div class="role">Active Flight Control &amp; Aerodynamics</div>
+            <p>A 2×2 factorial study of Lyapunov-stable MRAC roll control — servo-canards vs. composite bend-twist fins across four Aerobee&nbsp;Hi rockets.</p>
+            <span class="go">View project →</span>
+          </a>
+
+          <a class="card" href="#synapse">
+            <span class="pill planned"><span class="s"></span>Phase 1 · hand build</span>
+            <span class="idx">PROJECT // 02</span>
+            <h3>S.Y.N.A.P.S.E.</h3>
+            <div class="role">Biomechatronics &amp; Human-Machine Interfaces</div>
+            <p>A 22-DoF myoelectric, tri-inertial wearable interface driving dual tendon-driven robotic hands — sEMG + IMU sensor fusion.</p>
+            <span class="go">View project →</span>
+          </a>
+
+          <a class="card" href="#phasar">
+            <span class="pill planned"><span class="s"></span>Concept · tunnel validation</span>
+            <span class="idx">PROJECT // 03</span>
+            <h3>P.H.A.S.A.R.</h3>
+            <div class="role">Active Flow Control &amp; Smart Materials</div>
+            <p>Active boundary-layer control via phase-locked transverse surface waves and resonance-tuned fluid-structure interaction.</p>
+            <span class="go">View project →</span>
+          </a>
+
+          <a class="card" href="#caliber">
+            <span class="pill planned"><span class="s"></span>v0.1 · in development</span>
+            <span class="idx">PROJECT // 04</span>
+            <h3>C.A.L.I.B.E.R.</h3>
+            <div class="role">Flight Software, Data Ingestion &amp; System ID</div>
+            <p>A real-world telemetry pipeline and simulation-model calibration platform — closing the loop between flight data and the 6-DOF sim.</p>
+            <span class="go">View project →</span>
+          </a>
+
+          <a class="card" href="#flowtech">
+            <span class="pill planned"><span class="s"></span>Build days · Aug 8–9</span>
+            <span class="idx">PROJECT // 05</span>
+            <h3>F.L.O.W.T.E.C.H.</h3>
+            <div class="role">Experimental Test Infrastructure &amp; Aerodynamics</div>
+            <p>A garage-built subsonic wind-tunnel test stand for experimental aerodynamic-coefficient characterization — shared by STRATOS and PHASAR.</p>
+            <span class="go">View project →</span>
+          </a>
+
+          <a class="card" href="#chronos">
+            <span class="pill planned"><span class="s"></span>Qual flights · Oct–Nov</span>
+            <span class="idx">PROJECT // 06</span>
+            <h3>C.H.R.O.N.O.S.</h3>
+            <div class="role">Precision Vehicle Design &amp; Competition Propulsion</div>
+            <p>A target-apogee, timed-recovery altitude demonstration vehicle for the American Rocketry Challenge — a physically separate rocket from STRATOS.</p>
+            <span class="go">View project →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="block" style="padding-top:0;">
+      <div class="container">
+        <div class="contact">
+          <p class="kicker">Contact &amp; Follow</p>
+          <h2>Get in touch</h2>
+          <p>Questions, mentorship, sponsorship, or just curious what we're up to? Reach out — and follow along as we rebuild our public presence.</p>
+          <div class="social">
+            <!-- TODO: replace with your real team email -->
+            <a class="btn btn-primary" href="mailto:team@projectflux.example">Email us</a>
+            <!-- TODO: add real links once accounts exist -->
+            <a class="btn" href="#" aria-disabled="true">Off Nominal (YouTube · soon)</a>
+            <a class="btn" href="#" aria-disabled="true">GitHub (soon)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: STRATOS (MRAC Rocket) ========================= -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-stratos" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Project 01 · Active Flight Control &amp; Aerodynamics</p>
+        <span class="pill live"><span class="s"></span>Hardware in hand · L1 cert flight Aug 2</span>
+        <h1>S.T.R.A.T.O.S.</h1>
+        <p class="fulltitle">Servo-canard Torque-Reducing Adaptive Tonality Orientation System</p>
+        <p class="lede">A 2×2 factorial analysis of Lyapunov-stable MRAC roll control using servo-canards and composite bend-twist fins — flown across four identical Aerobee&nbsp;Hi rockets (R1–R4).</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <p class="kicker">The experiment</p>
+              <h2>Two strategies, four rockets, one controlled study</h2>
+              <p>Rockets roll naturally, and that roll is exactly the phenomenon we study. Across four identical 3" Madcow Aerobee&nbsp;Hi airframes we vary two factors: an <em>active</em> servo-canard controller running Model Reference Adaptive Control, and a <em>passive</em> set of bend-twist composite fins mounted on a bearing so they spin freely. Flying the full matrix isolates how each strategy damps roll — measured, not assumed.</p>
+              <p class="dim">The MRAC loop runs 500&nbsp;Hz IMU → 25&nbsp;Hz adaptive update → 50&nbsp;Hz servo PWM, engaging ~1.5–1.7&nbsp;s after ignition through the ~12&nbsp;s coast to apogee. Aero coefficients are validated in <a href="#flowtech">FLOWTECH</a>.</p>
+            </div>
+
+            <div class="photo-grid">
+              <!-- TODO: swap placeholders for real <img> in assets/img/ -->
+              <div class="photo-ph">PHOTO<span>Aerobee Hi airframe</span></div>
+              <div class="photo-ph">PHOTO<span>Canard + servo bay</span></div>
+              <div class="photo-ph">PHOTO<span>Bearing-mount fins</span></div>
+            </div>
+
+            <p class="kicker">Flight campaign</p>
+            <ul class="timeline">
+              <li class="current"><span class="node"></span><div class="t-title">L1 certification flight</div><div class="t-meta">Aug 2, 2026 · Helm CA (AeroPAC / Del Norte)</div><div class="t-desc">Aerotech I140W-14A cert motor, nose-cone ejection recovery, adult L1+ NAR Flier of Record present (JrHPP).</div></li>
+              <li><span class="node"></span><div class="t-title">Mission R-1 — Config A</div><div class="t-meta">Del Norte window · ~Sep 14–20</div><div class="t-desc">Baseline flight on the Aerotech I59WN experimental motor; record natural roll accumulation.</div></li>
+              <li><span class="node"></span><div class="t-title">Mission R-2 — Config B</div><div class="t-meta">Del Norte window · ~Oct 12–18</div><div class="t-desc">Passive free-spinning bearing-mounted bend-twist fins; evaluate passive roll damping.</div></li>
+              <li><span class="node"></span><div class="t-title">Mission R-3 — Config C</div><div class="t-meta">Del Norte window · ~Nov 16–22</div><div class="t-desc">Active MRAC canards; log closed-loop tracking through coast.</div></li>
+              <li><span class="node"></span><div class="t-title">Mission R-4 — Config D</div><div class="t-meta">Del Norte window · ~Dec 14–20</div><div class="t-desc">Integrated active + passive; closes the full R1–R4 factorial flight set.</div></li>
+              <li><span class="node"></span><div class="t-title">Fair pipeline — CCCSEF → CSEF → ISEF</div><div class="t-meta">Mar → Apr → May 2027</div><div class="t-desc">Present the four-rocket factorial study through the science-fair pipeline.</div></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:20px;">
+              <p class="kicker">Vehicle spec</p>
+              <ul class="spec">
+                <li><span class="k">Airframe</span><span class="v">Madcow 3" Aerobee Hi</span></li>
+                <li><span class="k">Layout</span><span class="v">3-fin · 21"+24" two-tube</span></li>
+                <li><span class="k">Cert motor</span><span class="v">Aerotech I140W-14A</span></li>
+                <li><span class="k">Experimental</span><span class="v">Aerotech I59WN</span></li>
+                <li><span class="k">Stability</span><span class="v">1.61 cal</span></li>
+                <li><span class="k">Flight computer</span><span class="v">ESP32 (dual-core)</span></li>
+                <li><span class="k">Servos</span><span class="v">3× SPARKHOBBY DS239MG</span></li>
+                <li><span class="k">IMU/baro/GPS</span><span class="v">ICM-42688-P · BMP390 · SAM-M10Q</span></li>
+                <li><span class="k">Telemetry</span><span class="v">RFD900x</span></li>
+                <li><span class="k">Status</span><span class="v accent">Pre-cert · EML 1→</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <p class="kicker">Competitions &amp; tracks</p>
+              <div class="table-wrap" style="border:none;">
+                <table class="comp" style="min-width:0;">
+                  <tbody>
+                    <tr><td>CCCSEF → CSEF → ISEF <span class="dim">(one pipeline)</span></td><td class="date">Dec 1–15 reg ⚑</td></tr>
+                    <tr><td>Regeneron ISEF 2027</td><td class="date">May 8–14, 2027</td></tr>
+                    <tr><td>Breakthrough Junior Challenge</td><td class="date tbd">Fall window</td></tr>
+                    <tr><td>ISSDC</td><td class="date tbd">Varies</td></tr>
+                    <tr><td>RWDC (Real-World Design)</td><td class="date tbd">Spring</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: SYNAPSE (Robotic Arm) ========================= -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-synapse" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Project 02 · Biomechatronics &amp; Human-Machine Interfaces</p>
+        <span class="pill planned"><span class="s"></span>Phase 1 · ORCA hand build</span>
+        <h1>S.Y.N.A.P.S.E.</h1>
+        <p class="fulltitle">Surface-EMG and Yoked-Inertial Network for Anthropomorphic Peripheral Synthesis and Execution</p>
+        <p class="lede">A 22-DoF myoelectric and tri-inertial wearable interface for dual tendon-driven robotic manipulators — sEMG gesture control fused with IMU arm-pose estimation.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <p class="kicker">What it is</p>
+              <h2>A biosignal-driven, tendon-actuated arm</h2>
+              <p>SYNAPSE is our platform for actuation, embedded control, and biosignal processing. A tendon-driven ORCA hand (open-source, ETH Zürich) is driven by 16 micro-servos; Dynamixel axes and a wrist extend it into an arm; an 8-channel sEMG band reads muscle intent; and yoked IMU bands estimate arm pose. The end goal is full sEMG + IMU fusion with inverse kinematics and dual-arm collision avoidance.</p>
+              <p class="dim">We prove the loop first — a single MG90S servo under Arduino + Python arrow-key control — before scaling to ORCA and Dynamixel.</p>
+            </div>
+
+            <div class="photo-grid">
+              <div class="photo-ph">PHOTO<span>ORCA hand</span></div>
+              <div class="photo-ph">PHOTO<span>sEMG band</span></div>
+              <div class="photo-ph">PHOTO<span>Arm on test jig</span></div>
+            </div>
+
+            <p class="kicker">Build phases</p>
+            <ul class="timeline">
+              <li class="current"><span class="node"></span><div class="t-title">Phase 1 — ORCA hand hardware</div><div class="t-meta">Active · assembly underway</div><div class="t-desc">Print and string the tendon-driven ORCA hand; seat 16× Feetech HL-3915 servos and spools.</div></li>
+              <li><span class="node"></span><div class="t-title">Phase 2 — sEMG band</div><div class="t-meta">Planned · fall 2026</div><div class="t-desc">8-ch ADS1299 AFE + ESP32-S3, custom 4-layer PCB, BLE streaming at 500 SPS.</div></li>
+              <li><span class="node"></span><div class="t-title">Phase 3 — Gesture classification</div><div class="t-meta">Planned</div><div class="t-desc">CNN/LSTM + random-forest classification and TCN-LSTM continuous regression (Ninapro).</div></li>
+              <li><span class="node"></span><div class="t-title">Phase 4 — IMU fusion</div><div class="t-meta">Planned</div><div class="t-desc">ICM-42688-P + ESP32-S3 IMU bands; Mahony filter, dual-IMU quaternion elbow fusion.</div></li>
+              <li><span class="node"></span><div class="t-title">Phase 5 — Full fusion + IK</div><div class="t-meta">Planned</div><div class="t-desc">Combined sEMG + IMU fusion, inverse kinematics (ikpy/DH), dual-arm collision avoidance.</div></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:20px;">
+              <p class="kicker">System spec</p>
+              <ul class="spec">
+                <li><span class="k">Degrees of freedom</span><span class="v">22 (dual)</span></li>
+                <li><span class="k">Hand</span><span class="v">ORCA tendon-driven</span></li>
+                <li><span class="k">Fingers</span><span class="v">16× Feetech HL-3915</span></li>
+                <li><span class="k">Arm axes</span><span class="v">MX-106T · MX-64T · XC430</span></li>
+                <li><span class="k">sEMG AFE</span><span class="v">ADS1299 · 8-ch</span></li>
+                <li><span class="k">Controller</span><span class="v">Portenta H7 + ESP32-S3</span></li>
+                <li><span class="k">Printer</span><span class="v">Elegoo Centauri Carbon</span></li>
+                <li><span class="k">Status</span><span class="v accent">Phase 1 · EML 1→</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <p class="kicker">Competitions</p>
+              <div class="table-wrap" style="border:none;">
+                <table class="comp" style="min-width:0;">
+                  <tbody>
+                    <tr><td>Conrad Challenge</td><td class="date">Oct 30 · Jan 8 ⚑</td></tr>
+                    <tr><td>NRC (Nat'l Robotics Challenge)</td><td class="date">~Feb 15 reg ⚑</td></tr>
+                    <tr><td>TSA Engineering Design</td><td class="date">Feb state</td></tr>
+                    <tr><td>Samsung Solve for Tomorrow</td><td class="date tbd">Fall–winter</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: PHASAR (Front Splitter) ======================= -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-phasar" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Project 03 · Active Flow Control &amp; Smart Materials</p>
+        <span class="pill planned"><span class="s"></span>Concept · wind-tunnel validation</span>
+        <h1>P.H.A.S.A.R.</h1>
+        <p class="fulltitle">Phase-locked Harmonic Actuated Surface for Aerodynamic Resonance</p>
+        <p class="lede">Active boundary-layer control via phase-locked transverse surface waves and resonance-tuned fluid-structure interaction — a driven front-splitter surface that reduces drag.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <p class="kicker">What it is</p>
+              <h2>Steering the boundary layer with traveling waves</h2>
+              <p>PHASAR drives a splitter surface with a phase-locked transverse traveling wave to actively manage the boundary layer and delay flow separation. It sits at the intersection of four disciplines: fluid dynamics (separated-flow control), structural vibration (cantilever dynamics), biomimetics (dolphin ultrasonic microvibration drag reduction), and control (phase-locked-loop tracking of the driven mode).</p>
+              <p class="dim">Sub-threads include adjoint-based optimal actuation for separated flow, nonlocal cantilever-beam paradoxes, and robust backbone tracking via PLL — validated in <a href="#flowtech">FLOWTECH</a> with a PLL + FFT pipeline.</p>
+            </div>
+
+            <div class="photo-grid">
+              <div class="photo-ph">PHOTO<span>Actuator concept</span></div>
+              <div class="photo-ph">PHOTO<span>Smoke-tunnel test</span></div>
+            </div>
+
+            <p class="kicker">Progress timeline</p>
+            <ul class="timeline">
+              <li class="current"><span class="node"></span><div class="t-title">Concept &amp; Diamond Challenge init</div><div class="t-meta">Active · Sep 2026 onward</div><div class="t-desc">Concept definition, advisor screening, and early design write-up.</div></li>
+              <li><span class="node"></span><div class="t-title">Wind-tunnel baseline</div><div class="t-meta">Planned · late Dec 2026</div><div class="t-desc">Mount the splitter assembly in FLOWTECH; capture baseline acoustic-resonance data.</div></li>
+              <li><span class="node"></span><div class="t-title">Research paper &amp; submissions</div><div class="t-meta">Planned · Jan–Mar 2027</div><div class="t-desc">Package fluid-separation data and results into the competition entries.</div></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:20px;">
+              <p class="kicker">At a glance</p>
+              <ul class="spec">
+                <li><span class="k">Type</span><span class="v">Active flow control</span></li>
+                <li><span class="k">Mechanism</span><span class="v">Phase-locked surface waves</span></li>
+                <li><span class="k">Tracking</span><span class="v">PLL + FFT pipeline</span></li>
+                <li><span class="k">Validation</span><span class="v">Smoke + wind tunnel</span></li>
+                <li><span class="k">Shares infra with</span><span class="v">STRATOS · FLOWTECH</span></li>
+                <li><span class="k">Status</span><span class="v accent">Concept · EML 1</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <p class="kicker">Competitions</p>
+              <div class="table-wrap" style="border:none;">
+                <table class="comp" style="min-width:0;">
+                  <tbody>
+                    <tr><td>MIT THINK</td><td class="date">Jan 1 app ⚑</td></tr>
+                    <tr><td>Diamond Challenge</td><td class="date">~Jan 15 ⚑</td></tr>
+                    <tr><td>Genius Olympiad</td><td class="date">~Mar 7 ⚑</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: CALIBER (Custom Sim) ========================== -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-caliber" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Project 04 · Flight Software, Data Ingestion &amp; System Identification</p>
+        <span class="pill planned"><span class="s"></span>v0.1 · in development</span>
+        <h1>C.A.L.I.B.E.R.</h1>
+        <p class="fulltitle">Computational Avionics &amp; Launch Ingestion Base for Empirical Refinement</p>
+        <p class="lede">A real-world telemetry pipeline and simulation-model calibration platform — it ingests flight data, compares it to a 6-DOF model, and refines the physics until the sim matches reality.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <p class="kicker">What it is</p>
+              <h2>Turning flight data into calibrated models</h2>
+              <p>CALIBER is the software backbone of the rocketry program. It ingests raw telemetry — RFD900x downlink and on-board flash logs — cleans and fuses it, then runs it against a 6-DOF rigid-body simulation built on OpenRocket, OpenMotor, AeroVECTOR and OpenFOAM. Where sim and flight disagree, system identification refines aerodynamic and motor coefficients and feeds better priors back into STRATOS and CHRONOS.</p>
+              <p class="dim">Every variable is derived from first principles and documented in the open. It shares the ingestion pipeline with the team's ANOVA/statistics stack, and ships as the Congressional App Challenge entry.</p>
+            </div>
+
+            <p class="kicker">Version roadmap</p>
+            <ul class="timeline">
+              <li class="current"><span class="node"></span><div class="t-title">v0.1 — 6-DOF core + ingestion</div><div class="t-meta">In development</div><div class="t-desc">Rigid-body flight-dynamics engine and a telemetry loader for RFD900x + flash logs.</div></li>
+              <li><span class="node"></span><div class="t-title">v0.2–0.4 — Motors, aero, Monte Carlo</div><div class="t-meta">Planned</div><div class="t-desc">Motor DB / thrust curves → aero &amp; stability → tolerances and Monte-Carlo dispersion.</div></li>
+              <li><span class="node"></span><div class="t-title">v0.5–0.7 — Sim-vs-flight calibration</div><div class="t-meta">Planned</div><div class="t-desc">Compare predictions to real R1–R4 logs; system-ID to refine coefficients; dynamic-canard / MRAC-PID-LQR modeling.</div></li>
+              <li><span class="node"></span><div class="t-title">v0.8–1.0 — CFD, CAD, public release</div><div class="t-meta">Planned</div><div class="t-desc">CFD coupling → CAD integration → v1.0 public release with docs and full derivations.</div></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:20px;">
+              <p class="kicker">At a glance</p>
+              <ul class="spec">
+                <li><span class="k">Type</span><span class="v">Flight software / sim</span></li>
+                <li><span class="k">Core</span><span class="v">6-DOF rigid body</span></li>
+                <li><span class="k">Ingests</span><span class="v">RFD900x + flash telemetry</span></li>
+                <li><span class="k">Integrates</span><span class="v">OpenRocket · OpenMotor</span></li>
+                <li><span class="k"></span><span class="v">AeroVECTOR · OpenFOAM</span></li>
+                <li><span class="k">Method</span><span class="v">System identification</span></li>
+                <li><span class="k">License</span><span class="v">Open-source (GitHub)</span></li>
+                <li><span class="k">Status</span><span class="v accent">v0.1 · EML 1→</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <p class="kicker">Competition</p>
+              <div class="table-wrap" style="border:none;">
+                <table class="comp" style="min-width:0;">
+                  <tbody>
+                    <tr><td>Congressional App Challenge <span class="dim">(solo)</span></td><td class="date tbd">Fall window</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: FLOWTECH (Wind Tunnel) ======================== -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-flowtech" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Project 05 · Experimental Test Infrastructure &amp; Aerodynamics</p>
+        <span class="pill planned"><span class="s"></span>Build days · Aug 8–9</span>
+        <h1>F.L.O.W.T.E.C.H.</h1>
+        <p class="fulltitle">Fluid-dynamics Laboratory for Optimized Wind-tunnel Testing &amp; Evaluation of Coefficient Heuristics</p>
+        <p class="lede">A subsonic wind-tunnel test stand for experimental aerodynamic-coefficient characterization — the measurement backbone that grounds STRATOS and PHASAR in real data.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <p class="kicker">What it is</p>
+              <h2>Where the aerodynamics get measured, not guessed</h2>
+              <p>FLOWTECH is a garage-built subsonic wind tunnel: a plywood plenum with a bell-mouth intake, high-power blowers, a slip-ring for rotating tests, and sensorized walls. It exists to characterize aerodynamic coefficients experimentally — canard and fin aero for STRATOS, and driven-surface flow for PHASAR — so both research programs can validate their models against hardware.</p>
+              <p class="dim">Test data flows into the same pipeline CALIBER uses, closing the loop from tunnel measurement to calibrated simulation.</p>
+            </div>
+
+            <div class="photo-grid">
+              <div class="photo-ph">PHOTO<span>Plenum + bell-mouth</span></div>
+              <div class="photo-ph">PHOTO<span>Blower stack</span></div>
+              <div class="photo-ph">PHOTO<span>Slip-ring test</span></div>
+            </div>
+
+            <p class="kicker">Build &amp; commissioning</p>
+            <ul class="timeline">
+              <li class="current"><span class="node"></span><div class="t-title">Build Day 1 — plenum &amp; bell-mouth</div><div class="t-meta">Aug 8, 2026</div><div class="t-desc">Assemble plenum, seal joints, integrate bell-mouth, check slip-ring fit-up.</div></li>
+              <li><span class="node"></span><div class="t-title">Build Day 2 — blowers &amp; sensors</div><div class="t-meta">Aug 9, 2026</div><div class="t-desc">Install blowers, integrate wall sensors, low-velocity boundary-layer burn-in.</div></li>
+              <li><span class="node"></span><div class="t-title">Baseline characterization</div><div class="t-meta">Aug 11, 2026</div><div class="t-desc">Exit-velocity profile mapping and friction/velocity sweeps.</div></li>
+              <li><span class="node"></span><div class="t-title">Config A–D validation sweeps</div><div class="t-meta">Aug 2026 → onward</div><div class="t-desc">Canard/fin aero for STRATOS and driven-surface flow for PHASAR.</div></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:20px;">
+              <p class="kicker">At a glance</p>
+              <ul class="spec">
+                <li><span class="k">Type</span><span class="v">Subsonic test stand</span></li>
+                <li><span class="k">Structure</span><span class="v">Plywood plenum + bell-mouth</span></li>
+                <li><span class="k">Drive</span><span class="v">High-power blowers</span></li>
+                <li><span class="k">Rotating tests</span><span class="v">Slip-ring</span></li>
+                <li><span class="k">Instrumentation</span><span class="v">Wall sensors · PLL + FFT</span></li>
+                <li><span class="k">Serves</span><span class="v">STRATOS · PHASAR</span></li>
+                <li><span class="k">Status</span><span class="v accent">Build Aug 8–9</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <p class="kicker">Role</p>
+              <p class="dim" style="font-size:0.9rem;margin:0;">Enabling infrastructure — no direct competition entry. FLOWTECH's measurements underpin the research submissions of STRATOS (science-fair pipeline) and PHASAR (MIT THINK, Diamond, Genius Olympiad).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: CHRONOS (ARC Rocket) ========================== -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-chronos" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Project 06 · Precision Vehicle Design &amp; Competition Propulsion</p>
+        <span class="pill planned"><span class="s"></span>Qual flights · Oct–Nov</span>
+        <h1>C.H.R.O.N.O.S.</h1>
+        <p class="fulltitle">Competition High-precision Rocket for Optimized Navigation &amp; Overhead Sensing</p>
+        <p class="lede">A target-apogee, timed-recovery altitude demonstration vehicle for the American Rocketry Challenge — a physically separate rocket from STRATOS, led by Niketh.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+
+        <div class="note">
+          CHRONOS is the ARC competition vehicle — a <strong>separate airframe and
+          program</strong> from the STRATOS research rocket. Different build track,
+          different Mission IDs. Original design (not a kit), per ARC rules.
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <p class="kicker">What it is</p>
+              <h2>Precision, not power — hit the number</h2>
+              <p>CHRONOS is built for the American Rocketry Challenge, where the score rewards precision: reach a target apogee and land within a target flight time, with the sum of the two best qualification flights scored as close to zero as possible. It's an original-design vehicle with an ESP32 control sleeve, flown through NAR-observed qualification windows toward the national finals.</p>
+              <p class="dim">Team of three (with room for DVAEC add-on subsystems up to ten). Every flight needs an adult L1+ NAR Flier of Record present (JrHPP).</p>
+            </div>
+
+            <div class="photo-grid">
+              <div class="photo-ph">PHOTO<span>ARC airframe</span></div>
+              <div class="photo-ph">PHOTO<span>Recovery / payload</span></div>
+              <div class="photo-ph">PHOTO<span>Qual flight</span></div>
+            </div>
+
+            <p class="kicker">Campaign timeline</p>
+            <ul class="timeline">
+              <li class="current"><span class="node"></span><div class="t-title">Build — parts list, jigs, fins</div><div class="t-meta">Active · summer–fall 2026</div><div class="t-desc">Master BOM, engine-mount alignment jigs, fiberglass fin sets, control-sleeve electronics.</div></li>
+              <li><span class="node"></span><div class="t-title">Qualification window 1</div><div class="t-meta">Oct 1–31, 2026</div><div class="t-desc">First NAR-observed qualification flight attempts.</div></li>
+              <li><span class="node"></span><div class="t-title">Qualification window 2</div><div class="t-meta">Nov 1–30, 2026</div><div class="t-desc">Second qualification attempts; refine toward target apogee/time.</div></li>
+              <li><span class="node"></span><div class="t-title">National registration</div><div class="t-meta">~Dec 6, 2026 ⚑</div><div class="t-desc">Submit ARC national registration.</div></li>
+              <li><span class="node"></span><div class="t-title">Final qualification flights</div><div class="t-meta">~Mar 30, 2027 ⚑</div><div class="t-desc">Lock top qualification scores before the deadline.</div></li>
+              <li><span class="node"></span><div class="t-title">National Finals</div><div class="t-meta">May 15–16, 2027 · Great Meadow VA</div><div class="t-desc">Fly the final configuration under national-finals rules (if top 100).</div></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:20px;">
+              <p class="kicker">At a glance</p>
+              <ul class="spec">
+                <li><span class="k">Program</span><span class="v">ARC standalone</span></li>
+                <li><span class="k">Objective</span><span class="v">Target apogee + timed recovery</span></li>
+                <li><span class="k">Design</span><span class="v">Original (not a kit)</span></li>
+                <li><span class="k">Avionics</span><span class="v">ESP32 control sleeve</span></li>
+                <li><span class="k">Team</span><span class="v">3 (up to 10 w/ DVAEC)</span></li>
+                <li><span class="k">Lead</span><span class="v">Niketh</span></li>
+                <li><span class="k">Status</span><span class="v accent">Build · pre-qual</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <p class="kicker">Competition</p>
+              <div class="table-wrap" style="border:none;">
+                <table class="comp" style="min-width:0;">
+                  <tbody>
+                    <tr><td>ARC registration</td><td class="date">~Dec 6 ⚑</td></tr>
+                    <tr><td>Final qual flight</td><td class="date">~Mar 30 ⚑</td></tr>
+                    <tr><td>National Finals · Great Meadow VA</td><td class="date">May 15–16</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: TEAM ========================================== -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-team" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Crew</p>
+        <h1>The team</h1>
+        <p class="lede">Four members, four ownership areas — integration &amp; research lead, robotics &amp; electronics, CAD &amp; launch operations, and data systems. Together we take each project from first principles to flight, field, and published results. We also run DVAEC, our school engineering club.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <div class="team-grid">
+          <div class="member">
+            <!-- TODO: replace initials avatar with a real headshot -->
+            <div class="avatar">KG</div>
+            <div>
+              <h3>Kanishk Gilhotra</h3>
+              <div class="m-role">Founder &amp; Lead</div>
+              <p>Integration, program management, and research lead — owns STRATOS control loops and the CALIBER sim, and serves as cert/launch pilot.</p>
+            </div>
+          </div>
+          <div class="member">
+            <div class="avatar">N</div>
+            <div>
+              <h3>Niketh</h3>
+              <div class="m-role">CAD &amp; Launch Operations Lead</div>
+              <p>CAD, printing, and the CHRONOS ARC rocket; control-sleeve electronics, launch-ops support, and FLOWTECH wind-tunnel co-build.</p>
+            </div>
+          </div>
+          <div class="member">
+            <div class="avatar">MS</div>
+            <div>
+              <h3>Mugunthsrikanth Saravanakumar</h3>
+              <div class="m-role">Hardware &amp; Electronics Lead</div>
+              <p>SYNAPSE arm assembly, electronics, and sEMG hardware; documentation, and Conrad Challenge lead.</p>
+            </div>
+          </div>
+          <div class="member">
+            <div class="avatar">IG</div>
+            <div>
+              <h3>Inba Gururaj</h3>
+              <div class="m-role">Data Systems &amp; Analysis Lead</div>
+              <p>Programming, validation, and assembly support; owns the ANOVA / statistics pipeline and the CALIBER data operations.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact" style="margin-top:40px;">
+          <p class="kicker">Join / collaborate</p>
+          <h2>Want to build with us?</h2>
+          <p>We're always open to teammates, mentors, and sponsors. Reach out and tell us what you're into.</p>
+          <div class="social">
+            <!-- TODO: replace with your real team email -->
+            <a class="btn btn-primary" href="mailto:team@projectflux.example">Email the team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ======= VIEW: TIMELINE ====================================== -->
+  <!-- ============================================================= -->
+  <section class="view" id="view-timeline" hidden>
+    <header class="hero proj-hero">
+      <div class="container">
+        <p class="kicker">Schedule</p>
+        <h1>Timeline &amp; competitions</h1>
+        <p class="lede">Every deadline and milestone across all projects, chronological — Aug 2026 through June 2027. <span class="warn">⚑ marks a hard deadline.</span> A leading <span class="dim">~</span> means the date is approximate.</p>
+      </div>
+    </header>
+
+    <section class="block" style="padding-top:8px;">
+      <div class="container">
+        <!-- Dates: Companion_Timeline_v1.md §1–§2 + SOURCE_BRIEF.md §3.
+             Confirm every "~"/window date with the organizer. -->
+        <div class="table-wrap">
+          <table class="comp">
+            <thead><tr><th>Date</th><th>Deadline / milestone</th><th>Project</th><th>Type</th></tr></thead>
+            <tbody>
+              <!-- 2026 -->
+              <tr><td class="date">Aug 1–2, 2026</td><td>STRATOS — L1 certification flight (Helm CA)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Flight</td></tr>
+              <tr><td class="date">Aug 8–9</td><td>FLOWTECH — wind-tunnel build days</td><td><span class="proj-tag">FLOWTECH</span></td><td class="dim">Build</td></tr>
+              <tr><td class="date">Aug 10</td><td>DVAEC club orientation</td><td><span class="proj-tag">Team</span></td><td class="dim">Milestone</td></tr>
+              <tr><td class="date">Aug 11</td><td>FLOWTECH — baseline characterization</td><td><span class="proj-tag">FLOWTECH</span></td><td class="dim">Test</td></tr>
+              <tr><td class="date tbd">~Aug 28</td><td>Conrad Challenge — Activation Stage opens</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Window</td></tr>
+              <tr><td class="date tbd">~Sep 14–20</td><td>Del Norte Launch 1 — Mission R-1 (Config A)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Flight</td></tr>
+              <tr><td class="date tbd">Fall window</td><td>Congressional App Challenge — submit app + source</td><td><span class="proj-tag">CALIBER</span></td><td class="dim">Submission</td></tr>
+              <tr><td class="date">Oct 1–31</td><td>ARC — qualification flight window 1</td><td><span class="proj-tag">CHRONOS</span></td><td class="dim">Window</td></tr>
+              <tr><td class="date tbd">~Oct 12–18</td><td>Del Norte Launch 2 — Mission R-2 (Config B)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Flight</td></tr>
+              <tr><td class="date tbd">Late Oct</td><td>CCCSEF — registration opens</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Window</td></tr>
+              <tr><td class="date">Oct 30 ⚑</td><td>Conrad Challenge — Activation Stage closes</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date tbd">Fall window</td><td>Breakthrough Junior Challenge — explainer video</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Submission</td></tr>
+              <tr><td class="date">Nov 1</td><td>MIT THINK — applications open</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Window</td></tr>
+              <tr><td class="date">Nov 1–30</td><td>ARC — qualification flight window 2</td><td><span class="proj-tag">CHRONOS</span></td><td class="dim">Window</td></tr>
+              <tr><td class="date tbd">Mid-Nov ⚑</td><td>TSA Engineering Design — priority chapter affiliation</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date">Nov 15</td><td>Genius Olympiad — applications open</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Window</td></tr>
+              <tr><td class="date tbd">~Nov 16–22</td><td>Del Norte Launch 3 — Mission R-3 (Config C)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Flight</td></tr>
+              <tr><td class="date">Dec 1–15 ⚑</td><td>CCCSEF — project registration due</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date tbd">~Dec 6 ⚑</td><td>American Rocketry Challenge — national registration</td><td><span class="proj-tag">CHRONOS</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date tbd">~Dec 14–20</td><td>Del Norte Launch 4 — Mission R-4 (Config D) · closes R1–R4</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Flight</td></tr>
+              <!-- 2027 -->
+              <tr><td class="date">Jan 1, 2027 ⚑</td><td>MIT THINK — application due</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date">Jan 8 ⚑</td><td>Conrad Challenge — Innovation Stage (brief + video + website)</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date tbd">~Jan 15 ⚑</td><td>Diamond Challenge — written concept narrative</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date">Jan 30–31</td><td>MIT THINK — semifinalists / winners announced</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Result</td></tr>
+              <tr><td class="date tbd">~Feb 15 ⚑</td><td>NRC (National Robotics Challenge) — registration</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date">Feb 15–21</td><td>CA State TSA Conference — Engineering Design</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date tbd">~Feb 27</td><td>Conrad Challenge — finalists announced</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Result</td></tr>
+              <tr><td class="date tbd">~Mar 7 ⚑</td><td>Genius Olympiad — application deadline</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date">Mar 1–15</td><td>CCCSEF — regional fair judging (Contra Costa County)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date tbd">~Mar 30 ⚑</td><td>ARC — final qualification flight deadline</td><td><span class="proj-tag">CHRONOS</span></td><td class="dim">Deadline</td></tr>
+              <tr><td class="date tbd">Spring</td><td>RWDC (Real-World Design Challenge)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date">Apr 3–5</td><td>NRC — competition (Marion, OH)</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date tbd">~Apr 10–11</td><td>CSEF — CA State fair (Cal Lutheran Univ, Thousand Oaks)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date">Apr 22–25</td><td>Conrad Challenge — Innovation Summit (Space Center Houston)</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date tbd">Early May</td><td>Diamond Challenge — Limitless World Summit</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date">May 8–14 ⚑</td><td>Regeneron ISEF 2027 (LA Convention Center)</td><td><span class="proj-tag">STRATOS</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date">May 15–16 ⚑</td><td>ARC — National Finals (Great Meadow, VA)</td><td><span class="proj-tag">CHRONOS</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date tbd">Early June</td><td>Genius Olympiad — competition (RIT, NY)</td><td><span class="proj-tag">PHASAR</span></td><td class="dim">Event</td></tr>
+              <tr><td class="date tbd">June</td><td>National TSA Conference (National Harbor, MD)</td><td><span class="proj-tag">SYNAPSE</span></td><td class="dim">Event</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dim" style="font-family:var(--mono);font-size:0.8rem;margin-top:16px;">
+          Legend — <span class="warn">⚑ hard deadline</span> · <span class="warn">amber date</span>: confirmed · <span class="dim">~ / window</span>: approximate, confirm with organizer. ISSDC and Samsung Solve for Tomorrow run on rolling windows not yet fixed.
+        </p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site">
+    <div class="footer-inner">
+      <span class="fbrand">◇ PROJECT FLUX</span>
+      <span class="fnote">Single-file static site · no backend · built to fly // © 2026</span>
+    </div>
+  </footer>
+
+  <!-- ================= ROUTER + NAV JS ================= -->
+  <script>
+  (function(){
+    var VIEWS = ['home','stratos','synapse','phasar','caliber','flowtech','chronos','team','timeline'];
+    var linksWrap = document.querySelector('.nav-links');
+    var toggle = document.querySelector('.nav-toggle');
+
+    function route(){
+      var raw = (location.hash || '#home').slice(1);
+      var view = VIEWS.indexOf(raw) >= 0 ? raw : 'home';
+      // show the matching view, hide the rest
+      document.querySelectorAll('.view').forEach(function(v){
+        v.hidden = (v.id !== 'view-' + view);
+      });
+      // active nav link
+      document.querySelectorAll('.nav-links a').forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + view);
+      });
+      // close mobile menu on navigate
+      if (linksWrap) linksWrap.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      // unknown hash that matches an in-page anchor (e.g. #projects) → scroll to it
+      if (VIEWS.indexOf(raw) < 0) {
+        var el = document.getElementById(raw);
+        if (el) { el.scrollIntoView({behavior:'smooth'}); return; }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    if (toggle && linksWrap) {
+      toggle.addEventListener('click', function(){
+        var open = linksWrap.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    window.addEventListener('hashchange', route);
+    route(); // initial
+  })();
+  </script>
+</body>
+</html>
