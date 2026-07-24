@@ -1,16 +1,16 @@
-<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project Flux">
+<svg width="96" height="96" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project Flux">
   <defs>
-    <linearGradient id="pf-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6df7d2"/>
-      <stop offset="1" stop-color="#4ea8ff"/>
+    <linearGradient id="pf-grad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8fbaff"/>
+      <stop offset="0.55" stop-color="#3d7bff"/>
+      <stop offset="1" stop-color="#41d3f0"/>
     </linearGradient>
   </defs>
-  <!-- badge -->
-  <rect x="2" y="2" width="44" height="44" rx="10" stroke="url(#pf-grad)" stroke-width="2.5"/>
-  <!-- delta wing / ascent (Δ = flux / change) -->
-  <path d="M24 10.5 L34.5 33 H13.5 Z" stroke="url(#pf-grad)" stroke-width="2.5" stroke-linejoin="round"/>
-  <!-- flux flow-line through the wing -->
-  <path d="M18 27.5 H30" stroke="url(#pf-grad)" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- payload / flux node -->
-  <circle cx="24" cy="27.5" r="2.7" fill="url(#pf-grad)"/>
+  <!-- orbital arc: orbit / trajectory motif -->
+  <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-30 24 24)" stroke="url(#pf-grad)" stroke-width="1.6" opacity="0.55"/>
+  <circle cx="38.4" cy="15.7" r="2" fill="url(#pf-grad)"/>
+  <!-- delta wing: wing motif -->
+  <path d="M24 10 L35 35 L24 29 L13 35 Z" stroke="url(#pf-grad)" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- flux line: flux motif / F crossbar -->
+  <path d="M15 24 H33" stroke="url(#pf-grad)" stroke-width="2.4" stroke-linecap="round"/>
 </svg>
