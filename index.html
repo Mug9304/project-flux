@@ -5,179 +5,252 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Flux — Student Aeronautical Engineering Team</title>
   <meta name="description" content="Project Flux: a student engineering team running six projects — STRATOS (MRAC rocket), SYNAPSE (robotic arm), PHASAR (flow-control splitter), CALIBER (sim/telemetry), FLOWTECH (wind tunnel), and CHRONOS (ARC rocket)." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%234ff0c5' stroke-width='2.5'><rect x='2' y='2' width='44' height='44' rx='10'/><path d='M24 10.5 L34.5 33 H13.5 Z' stroke-linejoin='round'/><path d='M18 27.5 H30' stroke-linecap='round'/><circle cx='24' cy='27.5' r='2.7' fill='%234ff0c5' stroke='none'/></svg>" />
+  <meta name="theme-color" content="#0a1424" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Project Flux — Student Aeronautical Engineering Team" />
+  <meta property="og:description" content="Six projects, one team: two rockets, a myoelectric robotic arm, an active-flow-control splitter, a telemetry/sim platform, and the wind tunnel that validates them all." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Project Flux — Student Aeronautical Engineering Team" />
+  <meta name="twitter:description" content="Six projects, one team: two rockets, a myoelectric robotic arm, an active-flow-control splitter, a telemetry/sim platform, and the wind tunnel that validates them all." />
+
+  <!-- Favicon: new combined mark (delta wing + flux line + orbital arc) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230a1424'/><ellipse cx='24' cy='24' rx='19' ry='8' fill='none' stroke='%234d8bff' stroke-width='1.6' opacity='.55' transform='rotate(-30 24 24)'/><path d='M24 10 L35 35 L24 29 L13 35 Z' fill='none' stroke='%236aa1ff' stroke-width='2.4' stroke-linejoin='round'/><path d='M15 24 H33' stroke='%236aa1ff' stroke-width='2.4' stroke-linecap='round'/><circle cx='38.5' cy='16' r='2' fill='%234d8bff'/></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%230a1424'/><ellipse cx='24' cy='24' rx='19' ry='8' fill='none' stroke='%234d8bff' stroke-width='1.6' opacity='.6' transform='rotate(-30 24 24)'/><path d='M24 10 L35 35 L24 29 L13 35 Z' fill='none' stroke='%236aa1ff' stroke-width='2.4' stroke-linejoin='round'/><path d='M15 24 H33' stroke='%236aa1ff' stroke-width='2.4' stroke-linecap='round'/><circle cx='38.5' cy='16' r='2' fill='%234d8bff'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- ===================================================================
        PROJECT FLUX — single-file static site (no build step, no backend).
-       Open directly in a browser or via VS Code Live Server. Also deploys
-       as-is to GitHub Pages / Vercel.
-       Content sourced from SOURCE_BRIEF.md + Companion_Timeline_v1.md.
-       Navigation is a hash router (see <script> at the bottom); each
-       "page" is a <section class="view" id="view-NAME">.
+       Redesign: deep blue canvas · electric launch-blue accent · glass
+       panels · cinematic hero · scroll-reveal motion. Content sourced from
+       SOURCE_BRIEF.md + Companion_Timeline_v1.md. Navigation is a hash
+       router (see <script> at the bottom); each "page" is a
+       <section class="view" id="view-NAME">.
        =================================================================== -->
   <style>
   /* ---- Design tokens ---- */
   :root{
-    --bg:#080b11; --bg-2:#0d131c; --bg-3:#131c28;
-    --line:#1e2a3a; --line-2:#2a3b52;
-    --text:#cdd6e2; --text-dim:#8a97a8; --text-mute:#6b7a8d;
-    --accent:#4ff0c5; --accent-2:#5aa8ff; --warn:#ffb454; --danger:#ff6b6b;
-    --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --maxw:1120px; --radius:4px;
+    /* deep blue-tinted canvas — lifted off pure black, luminous but not light */
+    --bg:#0a1424; --bg-2:#0e1b30; --bg-3:#132444;
+    --glass:rgba(18,32,56,0.55); --glass-2:rgba(22,40,70,0.5);
+    --line:rgba(120,150,200,0.14); --line-2:rgba(130,165,220,0.26);
+    --text:#e8eef8; --text-dim:#aab8d0; --text-mute:#7f8faf;
+    /* electric launch blue */
+    --accent:#4d8bff; --accent-2:#6aa1ff; --accent-bright:#8fbaff;
+    --accent-glow:rgba(77,139,255,0.45);
+    --cyan:#41d3f0; --warn:#f5b94e; --danger:#ff6b6b;
+    --grad-accent:linear-gradient(135deg,#6aa1ff 0%,#3d7bff 55%,#41d3f0 130%);
+    --grad-line:linear-gradient(120deg,rgba(106,161,255,0.9),rgba(65,211,240,0.5));
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1160px; --radius:14px; --radius-sm:10px;
   }
   *,*::before,*::after{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:4px;}
   body{
     margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
-    line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
+    line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* layered ambient background: blue nebula washes + faint grid */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 78% -8%,rgba(77,139,255,0.22),transparent 60%),
+      radial-gradient(50% 40% at 12% 8%,rgba(65,211,240,0.10),transparent 55%),
+      radial-gradient(70% 60% at 50% 120%,rgba(61,123,255,0.12),transparent 60%),
+      var(--bg);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
     background-image:
-      linear-gradient(rgba(79,240,197,0.025) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(79,240,197,0.025) 1px,transparent 1px);
-    background-size:48px 48px;background-position:center top;
+      linear-gradient(rgba(120,160,220,0.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,160,220,0.05) 1px,transparent 1px);
+    background-size:56px 56px;background-position:center top;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%);
+            mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%);
   }
   img{max-width:100%;display:block;}
-  a{color:var(--accent-2);text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  h1,h2,h3,h4{font-family:var(--mono);font-weight:600;line-height:1.2;letter-spacing:-0.01em;color:#eef3f9;margin:0 0 0.5em;}
-  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  a{color:var(--accent-2);text-decoration:none;transition:color .15s;}
+  a:hover{color:var(--accent-bright);}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.12;letter-spacing:-0.02em;color:#f3f7fd;margin:0 0 0.5em;}
+  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 26px;}
   .mono{font-family:var(--mono);}
-  .accent{color:var(--accent);}
+  .accent{color:var(--accent-2);}
   .warn{color:var(--warn);}
   .dim{color:var(--text-dim);}
-  .kicker{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;}
+  .gradient-text{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .kicker{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent-2);margin:0 0 14px;display:inline-flex;align-items:center;gap:10px;}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--grad-line);display:inline-block;}
+
+  /* ---- Skip link ---- */
+  .skip-link{position:absolute;left:14px;top:-52px;z-index:100;background:var(--accent);color:#04122e;font-family:var(--mono);font-size:0.82rem;font-weight:600;padding:10px 16px;border-radius:var(--radius-sm);transition:top .18s;}
+  .skip-link:focus{top:14px;color:#04122e;}
 
   /* ---- Nav ---- */
-  .nav{position:sticky;top:0;z-index:50;background:rgba(8,11,17,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-weight:600;color:#fff;font-size:1.02rem;letter-spacing:0.02em;}
-  .brand:hover{text-decoration:none;}
-  .brand .logo{width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 0 10px rgba(79,240,197,0.28));}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(10,20,36,0.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between;height:70px;}
+  .brand{display:flex;align-items:center;gap:13px;font-family:var(--display);font-weight:600;color:#fff;font-size:1.04rem;letter-spacing:0.04em;}
+  .brand:hover{color:#fff;}
+  .brand .logo{width:38px;height:38px;display:grid;place-items:center;filter:drop-shadow(0 0 12px rgba(77,139,255,0.4));}
   .brand .logo svg{width:100%;height:100%;display:block;}
-  .brand .tag{color:var(--text-mute);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;}
+  .brand .tag{color:var(--text-mute);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-family:var(--mono);}
   .nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;}
-  .nav-links a{display:block;padding:8px 11px;color:var(--text-dim);font-family:var(--mono);font-size:0.78rem;letter-spacing:0.02em;border-radius:var(--radius);white-space:nowrap;}
-  .nav-links a:hover{color:var(--text);background:var(--bg-3);text-decoration:none;}
-  .nav-links a.active{color:var(--accent);}
-  .nav-toggle{display:none;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:var(--radius);padding:8px 10px;font-family:var(--mono);cursor:pointer;}
+  .nav-links a{position:relative;display:block;padding:9px 13px;color:var(--text-dim);font-family:var(--mono);font-size:0.78rem;letter-spacing:0.03em;border-radius:var(--radius-sm);white-space:nowrap;transition:color .15s,background .15s;}
+  .nav-links a:hover{color:#fff;background:rgba(120,160,230,0.08);}
+  .nav-links a.active{color:var(--accent-bright);}
+  .nav-links a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;border-radius:2px;background:var(--grad-accent);box-shadow:0 0 8px var(--accent-glow);}
+  .nav-toggle{display:none;min-width:46px;min-height:46px;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:var(--radius-sm);padding:8px 14px;font-family:var(--mono);font-size:0.75rem;cursor:pointer;transition:border-color .15s,color .15s;}
+  .nav-toggle:hover{border-color:var(--accent);color:var(--accent-bright);}
 
   /* ---- Views (router) ---- */
   .view[hidden]{display:none;}
 
   /* ---- Hero ---- */
-  .hero{padding:84px 0 64px;position:relative;overflow:hidden;}
-  .hero::after{content:"";position:absolute;left:50%;top:-20%;transform:translateX(-50%);width:900px;height:500px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(79,240,197,0.10),transparent 70%);}
-  .hero h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:0.3em;}
-  .hero .lede{font-size:clamp(1rem,2.2vw,1.2rem);color:var(--text-dim);max-width:660px;}
-  .hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
-  .proj-hero{padding-bottom:36px;}
-  .proj-hero h1{font-size:clamp(2rem,6vw,3.5rem);margin-bottom:0.15em;letter-spacing:0.03em;}
-  .fulltitle{font-family:var(--mono);color:var(--accent);font-size:0.92rem;letter-spacing:0.03em;margin:0 0 16px;}
+  .hero{position:relative;padding:104px 0 78px;overflow:hidden;}
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;}
+  .hero .container{position:relative;z-index:1;}
+  .hero h1{font-size:clamp(2.4rem,6.4vw,4.6rem);margin-bottom:0.24em;font-weight:700;letter-spacing:-0.03em;}
+  .hero .lede{font-size:clamp(1.02rem,2.1vw,1.24rem);color:var(--text-dim);max-width:680px;}
+  .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .proj-hero{padding:92px 0 44px;}
+  .proj-hero h1{font-size:clamp(2.1rem,6vw,3.8rem);margin-bottom:0.14em;letter-spacing:0.01em;font-weight:700;}
+  .fulltitle{font-family:var(--mono);color:var(--accent-2);font-size:0.9rem;letter-spacing:0.02em;margin:0 0 18px;}
+
+  /* entrance animation for hero content */
+  @keyframes fade-up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .hero .container>*{animation:fade-up .6s cubic-bezier(.22,.61,.36,1) both;}
+  .hero .container>*:nth-child(2){animation-delay:.07s;}
+  .hero .container>*:nth-child(3){animation-delay:.14s;}
+  .hero .container>*:nth-child(4){animation-delay:.21s;}
+  .hero .container>*:nth-child(5){animation-delay:.28s;}
 
   /* ---- Buttons ---- */
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.85rem;letter-spacing:0.02em;padding:11px 20px;border-radius:var(--radius);cursor:pointer;border:1px solid var(--line-2);color:var(--text);background:var(--bg-3);transition:border-color .15s,color .15s,background .15s;}
-  .btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent);}
-  .btn-primary{background:var(--accent);color:#05221a;border-color:var(--accent);font-weight:600;}
-  .btn-primary:hover{background:#6df7d2;color:#05221a;border-color:#6df7d2;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:0.84rem;letter-spacing:0.02em;padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid var(--line-2);color:var(--text);background:var(--glass);backdrop-filter:blur(6px);transition:border-color .18s,color .18s,background .18s,transform .18s,box-shadow .18s;}
+  .btn:hover{border-color:var(--accent);color:var(--accent-bright);transform:translateY(-1px);}
+  .btn-primary{background:var(--grad-accent);color:#04122e;border-color:transparent;font-weight:600;box-shadow:0 6px 22px -8px var(--accent-glow);}
+  .btn-primary:hover{color:#04122e;box-shadow:0 10px 30px -8px var(--accent-glow);}
+  .btn[aria-disabled="true"]{opacity:0.42;cursor:not-allowed;}
+  .btn[aria-disabled="true"]:hover{border-color:var(--line-2);color:var(--text);transform:none;}
 
   /* ---- Highlights strip ---- */
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);}
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(18,34,60,0.5),rgba(12,22,40,0.3));backdrop-filter:blur(8px);}
   .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);}
-  .strip-item{padding:22px 24px;border-left:1px solid var(--line);}
+  .strip-item{padding:26px 26px;border-left:1px solid var(--line);}
   .strip-item:first-child{border-left:none;}
-  .strip-item .label{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px;}
-  .strip-item .val{font-family:var(--mono);font-size:1.02rem;color:#eef3f9;}
-  .strip-item .val .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;box-shadow:0 0 10px var(--accent);}
+  .strip-item .label{font-family:var(--mono);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-mute);margin-bottom:8px;}
+  .strip-item .val{font-family:var(--mono);font-size:1rem;color:#eef4fc;display:flex;align-items:center;}
+  .strip-item .val .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:10px;box-shadow:0 0 10px var(--accent);flex:none;}
   .strip-item .val .dot.amber{background:var(--warn);box-shadow:0 0 10px var(--warn);}
 
   /* ---- Sections ---- */
-  section.block{padding:64px 0;}
-  .section-head{margin-bottom:36px;max-width:760px;}
-  .section-head h2{font-size:clamp(1.5rem,3.5vw,2rem);}
-  .section-head p{color:var(--text-dim);margin:0;}
+  section.block{padding:78px 0;}
+  .section-head{margin-bottom:44px;max-width:780px;}
+  .section-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);}
+  .section-head p{color:var(--text-dim);margin:0;font-size:1.02rem;}
 
   /* ---- Cards ---- */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;position:relative;transition:border-color .15s,transform .15s;cursor:pointer;}
-  .card:hover{border-color:var(--line-2);transform:translateY(-2px);text-decoration:none;}
-  .card .idx{font-family:var(--mono);font-size:0.7rem;color:var(--text-mute);letter-spacing:0.15em;}
-  .card h3{font-size:1.2rem;margin:10px 0 4px;letter-spacing:0.02em;}
-  .card .role{font-family:var(--mono);font-size:0.74rem;color:var(--accent);margin-bottom:12px;}
-  .card p{color:var(--text-dim);font-size:0.92rem;margin:0 0 18px;flex:1;}
-  .card .go{font-family:var(--mono);font-size:0.82rem;color:var(--accent);}
-  .card:hover .go{text-decoration:underline;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s;cursor:pointer;}
+  .card::before{content:"";position:absolute;inset:0;border-radius:var(--radius);padding:1px;background:var(--grad-line);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .2s;pointer-events:none;}
+  .card::after{content:"";position:absolute;top:-40%;right:-30%;width:220px;height:220px;background:radial-gradient(circle,rgba(77,139,255,0.16),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none;}
+  .card:hover{border-color:transparent;transform:translateY(-4px);color:inherit;box-shadow:0 20px 50px -24px rgba(0,10,40,0.9);}
+  .card:hover::before{opacity:1;}
+  .card:hover::after{opacity:1;}
+  .card .idx{font-family:var(--mono);font-size:0.68rem;color:var(--text-mute);letter-spacing:0.18em;}
+  .card h3{font-size:1.3rem;margin:12px 0 4px;letter-spacing:0.01em;}
+  .card .role{font-family:var(--mono);font-size:0.72rem;color:var(--accent-2);margin-bottom:14px;}
+  .card p{color:var(--text-dim);font-size:0.92rem;margin:0 0 20px;flex:1;}
+  .card .go{font-family:var(--mono);font-size:0.8rem;color:var(--accent-2);display:inline-flex;align-items:center;gap:6px;transition:gap .2s;}
+  .card:hover .go{gap:11px;color:var(--accent-bright);}
 
   /* status pill */
-  .pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:1px solid var(--line-2);color:var(--text-dim);margin-bottom:14px;}
-  .pill .s{width:7px;height:7px;border-radius:50%;background:var(--warn);}
-  .pill.live .s{background:var(--accent);box-shadow:0 0 8px var(--accent);}
-  .pill.done .s{background:var(--accent-2);}
+  .pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;padding:5px 12px;border-radius:100px;border:1px solid var(--line-2);color:var(--text-dim);margin-bottom:16px;background:rgba(10,20,36,0.4);}
+  .pill .s{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none;}
+  .pill.live .s{background:var(--accent);box-shadow:0 0 9px var(--accent);}
+  .pill.done .s{background:var(--cyan);}
   .pill.planned .s{background:var(--text-mute);}
 
   /* ---- Panels / grid ---- */
-  .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
-  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start;}
-  .spec{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:0.88rem;}
-  .spec li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);}
+  .panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:30px;backdrop-filter:blur(6px);}
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start;}
+  .spec{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:0.87rem;}
+  .spec li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);}
   .spec li:last-child{border-bottom:none;}
   .spec .k{color:var(--text-mute);}
   .spec .v{color:var(--text);text-align:right;}
 
   /* ---- Photo placeholders ---- */
-  .photo-ph{border:1px dashed var(--line-2);border-radius:var(--radius);background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.012) 10px,rgba(255,255,255,0.012) 20px),var(--bg-3);display:grid;place-items:center;text-align:center;color:var(--text-mute);font-family:var(--mono);font-size:0.78rem;min-height:150px;padding:20px;letter-spacing:0.05em;}
-  .photo-ph span{display:block;margin-top:6px;color:var(--text-dim);}
-  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+  .photo-ph{position:relative;border:1px solid var(--line);border-radius:var(--radius-sm);background:linear-gradient(135deg,rgba(20,36,64,0.6),rgba(12,22,40,0.4));display:grid;place-items:center;text-align:center;color:var(--text-mute);font-family:var(--mono);font-size:0.72rem;min-height:160px;padding:20px;letter-spacing:0.12em;overflow:hidden;}
+  .photo-ph::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,160,220,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,0.06) 1px,transparent 1px);background-size:22px 22px;opacity:.5;}
+  .photo-ph span{display:block;margin-top:7px;color:var(--text-dim);position:relative;}
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px;}
 
   /* ---- Vertical timeline ---- */
   .timeline{list-style:none;margin:0;padding:0;position:relative;}
-  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line);}
-  .timeline li{position:relative;padding:0 0 26px 40px;}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),var(--line));}
+  .timeline li{position:relative;padding:0 0 28px 42px;}
   .timeline li:last-child{padding-bottom:0;}
   .timeline .node{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);background:var(--bg);display:grid;place-items:center;}
   .timeline .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--text-mute);}
-  .timeline li.done .node{border-color:var(--accent-2);}
-  .timeline li.done .node::after{background:var(--accent-2);}
-  .timeline li.current .node{border-color:var(--accent);box-shadow:0 0 12px rgba(79,240,197,0.4);}
+  .timeline li.done .node{border-color:var(--cyan);}
+  .timeline li.done .node::after{background:var(--cyan);}
+  .timeline li.current .node{border-color:var(--accent);box-shadow:0 0 14px var(--accent-glow);}
   .timeline li.current .node::after{background:var(--accent);}
-  .timeline .t-title{font-family:var(--mono);color:#eef3f9;font-size:0.97rem;}
-  .timeline .t-meta{font-family:var(--mono);font-size:0.72rem;color:var(--text-mute);letter-spacing:0.06em;text-transform:uppercase;}
-  .timeline .t-desc{color:var(--text-dim);font-size:0.9rem;margin-top:4px;}
+  .timeline .t-title{font-family:var(--display);font-weight:600;color:#eef4fc;font-size:1rem;letter-spacing:-0.01em;}
+  .timeline .t-meta{font-family:var(--mono);font-size:0.7rem;color:var(--text-mute);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
+  .timeline .t-desc{color:var(--text-dim);font-size:0.9rem;margin-top:5px;}
 
   /* ---- Competitions table ---- */
   .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
   table.comp{width:100%;border-collapse:collapse;font-size:0.9rem;min-width:640px;}
-  table.comp th,table.comp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);}
-  table.comp thead th{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-mute);background:var(--bg-2);}
-  table.comp tbody tr:hover{background:var(--bg-2);}
+  table.comp th,table.comp td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);}
+  table.comp thead th{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-mute);background:rgba(18,34,60,0.5);}
+  table.comp tbody tr{transition:background .15s;}
+  table.comp tbody tr:hover{background:rgba(77,139,255,0.06);}
+  table.comp tbody tr:last-child td{border-bottom:none;}
   table.comp td.date{font-family:var(--mono);color:var(--warn);white-space:nowrap;}
   table.comp td.date.tbd{color:var(--text-mute);}
-  table.comp .proj-tag{font-family:var(--mono);font-size:0.66rem;padding:3px 8px;border-radius:100px;border:1px solid var(--line-2);color:var(--text-dim);white-space:nowrap;}
+  table.comp .proj-tag{font-family:var(--mono);font-size:0.64rem;padding:4px 9px;border-radius:100px;border:1px solid var(--line-2);color:var(--text-dim);white-space:nowrap;}
 
   /* ---- Team ---- */
-  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
-  .member{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:20px;}
-  .member .avatar{flex:0 0 84px;width:84px;height:84px;border-radius:var(--radius);border:1px dashed var(--line-2);background:var(--bg-3);display:grid;place-items:center;font-family:var(--mono);font-size:1.5rem;color:var(--accent);}
-  .member h3{font-size:1.1rem;margin:0 0 2px;}
-  .member .m-role{font-family:var(--mono);font-size:0.76rem;color:var(--accent);margin-bottom:8px;}
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .member{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;gap:22px;transition:border-color .2s,transform .2s;}
+  .member:hover{border-color:var(--line-2);transform:translateY(-2px);}
+  .member .avatar{flex:0 0 82px;width:82px;height:82px;border-radius:var(--radius-sm);border:1px solid var(--line-2);background:linear-gradient(135deg,rgba(77,139,255,0.18),rgba(65,211,240,0.08));display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.5rem;color:var(--accent-bright);}
+  .member h3{font-size:1.15rem;margin:0 0 3px;}
+  .member .m-role{font-family:var(--mono);font-size:0.74rem;color:var(--accent-2);margin-bottom:9px;}
   .member p{color:var(--text-dim);font-size:0.9rem;margin:0;}
 
   /* ---- Contact / footer ---- */
-  .contact{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:40px;text-align:center;}
-  .contact h2{font-size:1.6rem;}
-  .contact p{color:var(--text-dim);max-width:520px;margin:0 auto 24px;}
-  .social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-  footer.site{border-top:1px solid var(--line);background:var(--bg-2);margin-top:40px;}
-  .footer-inner{max-width:var(--maxw);margin:0 auto;padding:32px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
-  .footer-inner .fbrand{font-family:var(--mono);color:var(--text);}
-  .footer-inner .fnote{font-family:var(--mono);font-size:0.75rem;color:var(--text-mute);}
+  .contact{position:relative;background:linear-gradient(135deg,rgba(20,38,70,0.6),rgba(12,22,42,0.5));border:1px solid var(--line-2);border-radius:var(--radius);padding:52px 40px;text-align:center;overflow:hidden;}
+  .contact::before{content:"";position:absolute;top:-60%;left:50%;transform:translateX(-50%);width:520px;height:340px;background:radial-gradient(ellipse,rgba(77,139,255,0.2),transparent 70%);pointer-events:none;}
+  .contact>*{position:relative;}
+  .contact h2{font-size:1.9rem;}
+  .contact p{color:var(--text-dim);max-width:540px;margin:0 auto 26px;}
+  .social{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  footer.site{border-top:1px solid var(--line);background:rgba(10,20,36,0.5);margin-top:48px;}
+  .footer-inner{max-width:var(--maxw);margin:0 auto;padding:34px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .footer-inner .fbrand{font-family:var(--display);font-weight:600;color:var(--text);display:flex;align-items:center;gap:10px;letter-spacing:0.04em;}
+  .footer-inner .fbrand svg{width:22px;height:22px;}
+  .footer-inner .fnote{font-family:var(--mono);font-size:0.74rem;color:var(--text-mute);}
 
-  .note{border-left:3px solid var(--warn);background:rgba(255,180,84,0.06);padding:12px 16px;font-family:var(--mono);font-size:0.8rem;color:var(--warn);border-radius:0 var(--radius) var(--radius) 0;margin:20px 0;}
+  .note{border-left:3px solid var(--warn);background:rgba(245,185,78,0.07);padding:14px 18px;font-family:var(--mono);font-size:0.82rem;color:var(--warn);border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:22px 0;}
+
+  /* ---- Scroll reveal ---- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1);}
+  .reveal.in{opacity:1;transform:none;}
 
   /* ---- Responsive ---- */
   @media (max-width:1040px){
-    .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:8px;display:none;}
+    .nav-links{position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(12,22,40,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px;display:none;}
     .nav-links.open{display:flex;}
-    .nav-links a{padding:12px 14px;font-size:0.85rem;}
+    .nav-links a{padding:13px 15px;font-size:0.86rem;}
+    .nav-links a.active::after{left:15px;right:auto;width:20px;}
     .nav-toggle{display:block;}
     .cards{grid-template-columns:repeat(2,1fr);}
   }
@@ -188,7 +261,7 @@
     .strip-item{border-left:none;border-top:1px solid var(--line);}
     .strip-item:nth-child(1),.strip-item:nth-child(2){border-top:none;}
     .photo-grid{grid-template-columns:1fr 1fr;}
-    .contact{padding:28px 20px;}
+    .contact{padding:36px 22px;}
   }
   @media (max-width:620px){
     .cards{grid-template-columns:1fr;}
@@ -198,25 +271,37 @@
     .member{flex-direction:column;}
     .photo-grid{grid-template-columns:1fr;}
   }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important;}
+    .reveal{opacity:1;transform:none;}
+    #hero-canvas{display:none;}
+  }
   </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- ================= NAV ================= -->
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#home">
+      <a class="brand" href="#home" aria-label="Project Flux — home">
         <span class="logo">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Project Flux">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
-              <linearGradient id="pf-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#6df7d2"/><stop offset="1" stop-color="#4ea8ff"/>
+              <linearGradient id="pf-grad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8fbaff"/><stop offset="0.55" stop-color="#3d7bff"/><stop offset="1" stop-color="#41d3f0"/>
               </linearGradient>
             </defs>
-            <rect x="2" y="2" width="44" height="44" rx="10" stroke="url(#pf-grad)" stroke-width="2.5"/>
-            <path d="M24 10.5 L34.5 33 H13.5 Z" stroke="url(#pf-grad)" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M18 27.5 H30" stroke="url(#pf-grad)" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="24" cy="27.5" r="2.7" fill="url(#pf-grad)"/>
+            <!-- orbital arc (orbit / trajectory motif) -->
+            <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-30 24 24)" stroke="url(#pf-grad)" stroke-width="1.6" opacity="0.55"/>
+            <circle cx="38.4" cy="15.7" r="2" fill="url(#pf-grad)"/>
+            <!-- delta wing (wing motif) -->
+            <path d="M24 10 L35 35 L24 29 L13 35 Z" stroke="url(#pf-grad)" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- flux line (flux motif / F crossbar) -->
+            <path d="M15 24 H33" stroke="url(#pf-grad)" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </span>
         <span>PROJECT&nbsp;FLUX <span class="tag">// ecosystem</span></span>
@@ -236,14 +321,16 @@
     </div>
   </nav>
 
+  <main id="main">
   <!-- ============================================================= -->
   <!-- ===================== VIEW: HOME =========================== -->
   <!-- ============================================================= -->
   <section class="view" id="view-home">
     <header class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <p class="kicker">Student Aeronautical Engineering Team</p>
-        <h1>We build things<br />that fly, sense, and move.</h1>
+        <h1>We build things that <span class="gradient-text">fly, sense, and move.</span></h1>
         <p class="lede">
           Project Flux is a student engineering team running six projects: two
           rockets, a myoelectric robotic arm, an active-flow-control splitter, a
@@ -284,7 +371,7 @@
     <!-- Mission -->
     <section class="block">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker">Mission</p>
           <h2>One team, six projects, a shared engineering backbone.</h2>
           <p>
@@ -304,61 +391,61 @@
     <!-- Project cards -->
     <section class="block" id="projects" style="padding-top:0;">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker">Projects</p>
           <h2>What we're building</h2>
         </div>
         <div class="cards">
 
-          <a class="card" href="#stratos">
+          <a class="card reveal" href="#stratos">
             <span class="pill live"><span class="s"></span>Pre-cert · flight Aug 2</span>
             <span class="idx">PROJECT // 01</span>
-            <h3>S.T.R.A.T.O.S.</h3>
+            <h3>STRATOS</h3>
             <div class="role">Active Flight Control &amp; Aerodynamics</div>
             <p>A 2×2 factorial study of Lyapunov-stable MRAC roll control — servo-canards vs. composite bend-twist fins across four Aerobee&nbsp;Hi rockets.</p>
             <span class="go">View project →</span>
           </a>
 
-          <a class="card" href="#synapse">
+          <a class="card reveal" href="#synapse">
             <span class="pill planned"><span class="s"></span>Phase 1 · hand build</span>
             <span class="idx">PROJECT // 02</span>
-            <h3>S.Y.N.A.P.S.E.</h3>
+            <h3>SYNAPSE</h3>
             <div class="role">Biomechatronics &amp; Human-Machine Interfaces</div>
             <p>A 22-DoF myoelectric, tri-inertial wearable interface driving dual tendon-driven robotic hands — sEMG + IMU sensor fusion.</p>
             <span class="go">View project →</span>
           </a>
 
-          <a class="card" href="#phasar">
+          <a class="card reveal" href="#phasar">
             <span class="pill planned"><span class="s"></span>Concept · tunnel validation</span>
             <span class="idx">PROJECT // 03</span>
-            <h3>P.H.A.S.A.R.</h3>
+            <h3>PHASAR</h3>
             <div class="role">Active Flow Control &amp; Smart Materials</div>
             <p>Active boundary-layer control via phase-locked transverse surface waves and resonance-tuned fluid-structure interaction.</p>
             <span class="go">View project →</span>
           </a>
 
-          <a class="card" href="#caliber">
+          <a class="card reveal" href="#caliber">
             <span class="pill planned"><span class="s"></span>v0.1 · in development</span>
             <span class="idx">PROJECT // 04</span>
-            <h3>C.A.L.I.B.E.R.</h3>
+            <h3>CALIBER</h3>
             <div class="role">Flight Software, Data Ingestion &amp; System ID</div>
             <p>A real-world telemetry pipeline and simulation-model calibration platform — closing the loop between flight data and the 6-DOF sim.</p>
             <span class="go">View project →</span>
           </a>
 
-          <a class="card" href="#flowtech">
+          <a class="card reveal" href="#flowtech">
             <span class="pill planned"><span class="s"></span>Build days · Aug 8–9</span>
             <span class="idx">PROJECT // 05</span>
-            <h3>F.L.O.W.T.E.C.H.</h3>
+            <h3>FLOWTECH</h3>
             <div class="role">Experimental Test Infrastructure &amp; Aerodynamics</div>
             <p>A garage-built subsonic wind-tunnel test stand for experimental aerodynamic-coefficient characterization — shared by STRATOS and PHASAR.</p>
             <span class="go">View project →</span>
           </a>
 
-          <a class="card" href="#chronos">
+          <a class="card reveal" href="#chronos">
             <span class="pill planned"><span class="s"></span>Qual flights · Oct–Nov</span>
             <span class="idx">PROJECT // 06</span>
-            <h3>C.H.R.O.N.O.S.</h3>
+            <h3>CHRONOS</h3>
             <div class="role">Precision Vehicle Design &amp; Competition Propulsion</div>
             <p>A target-apogee, timed-recovery altitude demonstration vehicle for the American Rocketry Challenge — a physically separate rocket from STRATOS.</p>
             <span class="go">View project →</span>
@@ -371,16 +458,16 @@
     <!-- Contact -->
     <section class="block" style="padding-top:0;">
       <div class="container">
-        <div class="contact">
-          <p class="kicker">Contact &amp; Follow</p>
+        <div class="contact reveal">
+          <p class="kicker" style="justify-content:center;">Contact &amp; Follow</p>
           <h2>Get in touch</h2>
           <p>Questions, mentorship, sponsorship, or just curious what we're up to? Reach out — and follow along as we rebuild our public presence.</p>
           <div class="social">
             <!-- TODO: replace with your real team email -->
             <a class="btn btn-primary" href="mailto:team@projectflux.example">Email us</a>
             <!-- TODO: add real links once accounts exist -->
-            <a class="btn" href="#" aria-disabled="true">Off Nominal (YouTube · soon)</a>
-            <a class="btn" href="#" aria-disabled="true">GitHub (soon)</a>
+            <span class="btn" aria-disabled="true">Off Nominal (YouTube · soon)</span>
+            <span class="btn" aria-disabled="true">GitHub (soon)</span>
           </div>
         </div>
       </div>
@@ -395,24 +482,24 @@
       <div class="container">
         <p class="kicker">Project 01 · Active Flight Control &amp; Aerodynamics</p>
         <span class="pill live"><span class="s"></span>Hardware in hand · L1 cert flight Aug 2</span>
-        <h1>S.T.R.A.T.O.S.</h1>
+        <h1>STRATOS</h1>
         <p class="fulltitle">Servo-canard Torque-Reducing Adaptive Tonality Orientation System</p>
         <p class="lede">A 2×2 factorial analysis of Lyapunov-stable MRAC roll control using servo-canards and composite bend-twist fins — flown across four identical Aerobee&nbsp;Hi rockets (R1–R4).</p>
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <div class="grid-2">
           <div>
-            <div class="section-head">
+            <div class="section-head reveal">
               <p class="kicker">The experiment</p>
               <h2>Two strategies, four rockets, one controlled study</h2>
               <p>Rockets roll naturally, and that roll is exactly the phenomenon we study. Across four identical 3" Madcow Aerobee&nbsp;Hi airframes we vary two factors: an <em>active</em> servo-canard controller running Model Reference Adaptive Control, and a <em>passive</em> set of bend-twist composite fins mounted on a bearing so they spin freely. Flying the full matrix isolates how each strategy damps roll — measured, not assumed.</p>
               <p class="dim">The MRAC loop runs 500&nbsp;Hz IMU → 25&nbsp;Hz adaptive update → 50&nbsp;Hz servo PWM, engaging ~1.5–1.7&nbsp;s after ignition through the ~12&nbsp;s coast to apogee. Aero coefficients are validated in <a href="#flowtech">FLOWTECH</a>.</p>
             </div>
 
-            <div class="photo-grid">
+            <div class="photo-grid reveal">
               <!-- TODO: swap placeholders for real <img> in assets/img/ -->
               <div class="photo-ph">PHOTO<span>Aerobee Hi airframe</span></div>
               <div class="photo-ph">PHOTO<span>Canard + servo bay</span></div>
@@ -420,7 +507,7 @@
             </div>
 
             <p class="kicker">Flight campaign</p>
-            <ul class="timeline">
+            <ul class="timeline reveal">
               <li class="current"><span class="node"></span><div class="t-title">L1 certification flight</div><div class="t-meta">Aug 2, 2026 · Helm CA (AeroPAC / Del Norte)</div><div class="t-desc">Aerotech I140W-14A cert motor, nose-cone ejection recovery, adult L1+ NAR Flier of Record present (JrHPP).</div></li>
               <li><span class="node"></span><div class="t-title">Mission R-1 — Config A</div><div class="t-meta">Del Norte window · ~Sep 14–20</div><div class="t-desc">Baseline flight on the Aerotech I59WN experimental motor; record natural roll accumulation.</div></li>
               <li><span class="node"></span><div class="t-title">Mission R-2 — Config B</div><div class="t-meta">Del Norte window · ~Oct 12–18</div><div class="t-desc">Passive free-spinning bearing-mounted bend-twist fins; evaluate passive roll damping.</div></li>
@@ -431,7 +518,7 @@
           </div>
 
           <div>
-            <div class="panel" style="margin-bottom:20px;">
+            <div class="panel reveal" style="margin-bottom:22px;">
               <p class="kicker">Vehicle spec</p>
               <ul class="spec">
                 <li><span class="k">Airframe</span><span class="v">Madcow 3" Aerobee Hi</span></li>
@@ -446,7 +533,7 @@
                 <li><span class="k">Status</span><span class="v accent">Pre-cert · EML 1→</span></li>
               </ul>
             </div>
-            <div class="panel">
+            <div class="panel reveal">
               <p class="kicker">Competitions &amp; tracks</p>
               <div class="table-wrap" style="border:none;">
                 <table class="comp" style="min-width:0;">
@@ -459,7 +546,7 @@
                   </tbody>
                 </table>
               </div>
-              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+              <p style="margin:18px 0 0;"><a href="#timeline">See full timeline →</a></p>
             </div>
           </div>
         </div>
@@ -475,31 +562,31 @@
       <div class="container">
         <p class="kicker">Project 02 · Biomechatronics &amp; Human-Machine Interfaces</p>
         <span class="pill planned"><span class="s"></span>Phase 1 · ORCA hand build</span>
-        <h1>S.Y.N.A.P.S.E.</h1>
+        <h1>SYNAPSE</h1>
         <p class="fulltitle">Surface-EMG and Yoked-Inertial Network for Anthropomorphic Peripheral Synthesis and Execution</p>
         <p class="lede">A 22-DoF myoelectric and tri-inertial wearable interface for dual tendon-driven robotic manipulators — sEMG gesture control fused with IMU arm-pose estimation.</p>
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <div class="grid-2">
           <div>
-            <div class="section-head">
+            <div class="section-head reveal">
               <p class="kicker">What it is</p>
               <h2>A biosignal-driven, tendon-actuated arm</h2>
               <p>SYNAPSE is our platform for actuation, embedded control, and biosignal processing. A tendon-driven ORCA hand (open-source, ETH Zürich) is driven by 16 micro-servos; Dynamixel axes and a wrist extend it into an arm; an 8-channel sEMG band reads muscle intent; and yoked IMU bands estimate arm pose. The end goal is full sEMG + IMU fusion with inverse kinematics and dual-arm collision avoidance.</p>
               <p class="dim">We prove the loop first — a single MG90S servo under Arduino + Python arrow-key control — before scaling to ORCA and Dynamixel.</p>
             </div>
 
-            <div class="photo-grid">
+            <div class="photo-grid reveal">
               <div class="photo-ph">PHOTO<span>ORCA hand</span></div>
               <div class="photo-ph">PHOTO<span>sEMG band</span></div>
               <div class="photo-ph">PHOTO<span>Arm on test jig</span></div>
             </div>
 
             <p class="kicker">Build phases</p>
-            <ul class="timeline">
+            <ul class="timeline reveal">
               <li class="current"><span class="node"></span><div class="t-title">Phase 1 — ORCA hand hardware</div><div class="t-meta">Active · assembly underway</div><div class="t-desc">Print and string the tendon-driven ORCA hand; seat 16× Feetech HL-3915 servos and spools.</div></li>
               <li><span class="node"></span><div class="t-title">Phase 2 — sEMG band</div><div class="t-meta">Planned · fall 2026</div><div class="t-desc">8-ch ADS1299 AFE + ESP32-S3, custom 4-layer PCB, BLE streaming at 500 SPS.</div></li>
               <li><span class="node"></span><div class="t-title">Phase 3 — Gesture classification</div><div class="t-meta">Planned</div><div class="t-desc">CNN/LSTM + random-forest classification and TCN-LSTM continuous regression (Ninapro).</div></li>
@@ -509,7 +596,7 @@
           </div>
 
           <div>
-            <div class="panel" style="margin-bottom:20px;">
+            <div class="panel reveal" style="margin-bottom:22px;">
               <p class="kicker">System spec</p>
               <ul class="spec">
                 <li><span class="k">Degrees of freedom</span><span class="v">22 (dual)</span></li>
@@ -522,7 +609,7 @@
                 <li><span class="k">Status</span><span class="v accent">Phase 1 · EML 1→</span></li>
               </ul>
             </div>
-            <div class="panel">
+            <div class="panel reveal">
               <p class="kicker">Competitions</p>
               <div class="table-wrap" style="border:none;">
                 <table class="comp" style="min-width:0;">
@@ -534,7 +621,7 @@
                   </tbody>
                 </table>
               </div>
-              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+              <p style="margin:18px 0 0;"><a href="#timeline">See full timeline →</a></p>
             </div>
           </div>
         </div>
@@ -550,30 +637,30 @@
       <div class="container">
         <p class="kicker">Project 03 · Active Flow Control &amp; Smart Materials</p>
         <span class="pill planned"><span class="s"></span>Concept · wind-tunnel validation</span>
-        <h1>P.H.A.S.A.R.</h1>
+        <h1>PHASAR</h1>
         <p class="fulltitle">Phase-locked Harmonic Actuated Surface for Aerodynamic Resonance</p>
         <p class="lede">Active boundary-layer control via phase-locked transverse surface waves and resonance-tuned fluid-structure interaction — a driven front-splitter surface that reduces drag.</p>
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <div class="grid-2">
           <div>
-            <div class="section-head">
+            <div class="section-head reveal">
               <p class="kicker">What it is</p>
               <h2>Steering the boundary layer with traveling waves</h2>
               <p>PHASAR drives a splitter surface with a phase-locked transverse traveling wave to actively manage the boundary layer and delay flow separation. It sits at the intersection of four disciplines: fluid dynamics (separated-flow control), structural vibration (cantilever dynamics), biomimetics (dolphin ultrasonic microvibration drag reduction), and control (phase-locked-loop tracking of the driven mode).</p>
               <p class="dim">Sub-threads include adjoint-based optimal actuation for separated flow, nonlocal cantilever-beam paradoxes, and robust backbone tracking via PLL — validated in <a href="#flowtech">FLOWTECH</a> with a PLL + FFT pipeline.</p>
             </div>
 
-            <div class="photo-grid">
+            <div class="photo-grid reveal">
               <div class="photo-ph">PHOTO<span>Actuator concept</span></div>
               <div class="photo-ph">PHOTO<span>Smoke-tunnel test</span></div>
             </div>
 
             <p class="kicker">Progress timeline</p>
-            <ul class="timeline">
+            <ul class="timeline reveal">
               <li class="current"><span class="node"></span><div class="t-title">Concept &amp; Diamond Challenge init</div><div class="t-meta">Active · Sep 2026 onward</div><div class="t-desc">Concept definition, advisor screening, and early design write-up.</div></li>
               <li><span class="node"></span><div class="t-title">Wind-tunnel baseline</div><div class="t-meta">Planned · late Dec 2026</div><div class="t-desc">Mount the splitter assembly in FLOWTECH; capture baseline acoustic-resonance data.</div></li>
               <li><span class="node"></span><div class="t-title">Research paper &amp; submissions</div><div class="t-meta">Planned · Jan–Mar 2027</div><div class="t-desc">Package fluid-separation data and results into the competition entries.</div></li>
@@ -581,7 +668,7 @@
           </div>
 
           <div>
-            <div class="panel" style="margin-bottom:20px;">
+            <div class="panel reveal" style="margin-bottom:22px;">
               <p class="kicker">At a glance</p>
               <ul class="spec">
                 <li><span class="k">Type</span><span class="v">Active flow control</span></li>
@@ -592,7 +679,7 @@
                 <li><span class="k">Status</span><span class="v accent">Concept · EML 1</span></li>
               </ul>
             </div>
-            <div class="panel">
+            <div class="panel reveal">
               <p class="kicker">Competitions</p>
               <div class="table-wrap" style="border:none;">
                 <table class="comp" style="min-width:0;">
@@ -603,7 +690,7 @@
                   </tbody>
                 </table>
               </div>
-              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+              <p style="margin:18px 0 0;"><a href="#timeline">See full timeline →</a></p>
             </div>
           </div>
         </div>
@@ -619,17 +706,17 @@
       <div class="container">
         <p class="kicker">Project 04 · Flight Software, Data Ingestion &amp; System Identification</p>
         <span class="pill planned"><span class="s"></span>v0.1 · in development</span>
-        <h1>C.A.L.I.B.E.R.</h1>
+        <h1>CALIBER</h1>
         <p class="fulltitle">Computational Avionics &amp; Launch Ingestion Base for Empirical Refinement</p>
         <p class="lede">A real-world telemetry pipeline and simulation-model calibration platform — it ingests flight data, compares it to a 6-DOF model, and refines the physics until the sim matches reality.</p>
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <div class="grid-2">
           <div>
-            <div class="section-head">
+            <div class="section-head reveal">
               <p class="kicker">What it is</p>
               <h2>Turning flight data into calibrated models</h2>
               <p>CALIBER is the software backbone of the rocketry program. It ingests raw telemetry — RFD900x downlink and on-board flash logs — cleans and fuses it, then runs it against a 6-DOF rigid-body simulation built on OpenRocket, OpenMotor, AeroVECTOR and OpenFOAM. Where sim and flight disagree, system identification refines aerodynamic and motor coefficients and feeds better priors back into STRATOS and CHRONOS.</p>
@@ -637,7 +724,7 @@
             </div>
 
             <p class="kicker">Version roadmap</p>
-            <ul class="timeline">
+            <ul class="timeline reveal">
               <li class="current"><span class="node"></span><div class="t-title">v0.1 — 6-DOF core + ingestion</div><div class="t-meta">In development</div><div class="t-desc">Rigid-body flight-dynamics engine and a telemetry loader for RFD900x + flash logs.</div></li>
               <li><span class="node"></span><div class="t-title">v0.2–0.4 — Motors, aero, Monte Carlo</div><div class="t-meta">Planned</div><div class="t-desc">Motor DB / thrust curves → aero &amp; stability → tolerances and Monte-Carlo dispersion.</div></li>
               <li><span class="node"></span><div class="t-title">v0.5–0.7 — Sim-vs-flight calibration</div><div class="t-meta">Planned</div><div class="t-desc">Compare predictions to real R1–R4 logs; system-ID to refine coefficients; dynamic-canard / MRAC-PID-LQR modeling.</div></li>
@@ -646,7 +733,7 @@
           </div>
 
           <div>
-            <div class="panel" style="margin-bottom:20px;">
+            <div class="panel reveal" style="margin-bottom:22px;">
               <p class="kicker">At a glance</p>
               <ul class="spec">
                 <li><span class="k">Type</span><span class="v">Flight software / sim</span></li>
@@ -659,7 +746,7 @@
                 <li><span class="k">Status</span><span class="v accent">v0.1 · EML 1→</span></li>
               </ul>
             </div>
-            <div class="panel">
+            <div class="panel reveal">
               <p class="kicker">Competition</p>
               <div class="table-wrap" style="border:none;">
                 <table class="comp" style="min-width:0;">
@@ -668,7 +755,7 @@
                   </tbody>
                 </table>
               </div>
-              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+              <p style="margin:18px 0 0;"><a href="#timeline">See full timeline →</a></p>
             </div>
           </div>
         </div>
@@ -684,31 +771,31 @@
       <div class="container">
         <p class="kicker">Project 05 · Experimental Test Infrastructure &amp; Aerodynamics</p>
         <span class="pill planned"><span class="s"></span>Build days · Aug 8–9</span>
-        <h1>F.L.O.W.T.E.C.H.</h1>
+        <h1>FLOWTECH</h1>
         <p class="fulltitle">Fluid-dynamics Laboratory for Optimized Wind-tunnel Testing &amp; Evaluation of Coefficient Heuristics</p>
         <p class="lede">A subsonic wind-tunnel test stand for experimental aerodynamic-coefficient characterization — the measurement backbone that grounds STRATOS and PHASAR in real data.</p>
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <div class="grid-2">
           <div>
-            <div class="section-head">
+            <div class="section-head reveal">
               <p class="kicker">What it is</p>
               <h2>Where the aerodynamics get measured, not guessed</h2>
               <p>FLOWTECH is a garage-built subsonic wind tunnel: a plywood plenum with a bell-mouth intake, high-power blowers, a slip-ring for rotating tests, and sensorized walls. It exists to characterize aerodynamic coefficients experimentally — canard and fin aero for STRATOS, and driven-surface flow for PHASAR — so both research programs can validate their models against hardware.</p>
               <p class="dim">Test data flows into the same pipeline CALIBER uses, closing the loop from tunnel measurement to calibrated simulation.</p>
             </div>
 
-            <div class="photo-grid">
+            <div class="photo-grid reveal">
               <div class="photo-ph">PHOTO<span>Plenum + bell-mouth</span></div>
               <div class="photo-ph">PHOTO<span>Blower stack</span></div>
               <div class="photo-ph">PHOTO<span>Slip-ring test</span></div>
             </div>
 
             <p class="kicker">Build &amp; commissioning</p>
-            <ul class="timeline">
+            <ul class="timeline reveal">
               <li class="current"><span class="node"></span><div class="t-title">Build Day 1 — plenum &amp; bell-mouth</div><div class="t-meta">Aug 8, 2026</div><div class="t-desc">Assemble plenum, seal joints, integrate bell-mouth, check slip-ring fit-up.</div></li>
               <li><span class="node"></span><div class="t-title">Build Day 2 — blowers &amp; sensors</div><div class="t-meta">Aug 9, 2026</div><div class="t-desc">Install blowers, integrate wall sensors, low-velocity boundary-layer burn-in.</div></li>
               <li><span class="node"></span><div class="t-title">Baseline characterization</div><div class="t-meta">Aug 11, 2026</div><div class="t-desc">Exit-velocity profile mapping and friction/velocity sweeps.</div></li>
@@ -717,7 +804,7 @@
           </div>
 
           <div>
-            <div class="panel" style="margin-bottom:20px;">
+            <div class="panel reveal" style="margin-bottom:22px;">
               <p class="kicker">At a glance</p>
               <ul class="spec">
                 <li><span class="k">Type</span><span class="v">Subsonic test stand</span></li>
@@ -729,7 +816,7 @@
                 <li><span class="k">Status</span><span class="v accent">Build Aug 8–9</span></li>
               </ul>
             </div>
-            <div class="panel">
+            <div class="panel reveal">
               <p class="kicker">Role</p>
               <p class="dim" style="font-size:0.9rem;margin:0;">Enabling infrastructure — no direct competition entry. FLOWTECH's measurements underpin the research submissions of STRATOS (science-fair pipeline) and PHASAR (MIT THINK, Diamond, Genius Olympiad).</p>
             </div>
@@ -747,13 +834,13 @@
       <div class="container">
         <p class="kicker">Project 06 · Precision Vehicle Design &amp; Competition Propulsion</p>
         <span class="pill planned"><span class="s"></span>Qual flights · Oct–Nov</span>
-        <h1>C.H.R.O.N.O.S.</h1>
+        <h1>CHRONOS</h1>
         <p class="fulltitle">Competition High-precision Rocket for Optimized Navigation &amp; Overhead Sensing</p>
         <p class="lede">A target-apogee, timed-recovery altitude demonstration vehicle for the American Rocketry Challenge — a physically separate rocket from STRATOS, led by Niketh.</p>
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
 
         <div class="note">
@@ -764,21 +851,21 @@
 
         <div class="grid-2">
           <div>
-            <div class="section-head">
+            <div class="section-head reveal">
               <p class="kicker">What it is</p>
               <h2>Precision, not power — hit the number</h2>
               <p>CHRONOS is built for the American Rocketry Challenge, where the score rewards precision: reach a target apogee and land within a target flight time, with the sum of the two best qualification flights scored as close to zero as possible. It's an original-design vehicle with an ESP32 control sleeve, flown through NAR-observed qualification windows toward the national finals.</p>
               <p class="dim">Team of three (with room for DVAEC add-on subsystems up to ten). Every flight needs an adult L1+ NAR Flier of Record present (JrHPP).</p>
             </div>
 
-            <div class="photo-grid">
+            <div class="photo-grid reveal">
               <div class="photo-ph">PHOTO<span>ARC airframe</span></div>
               <div class="photo-ph">PHOTO<span>Recovery / payload</span></div>
               <div class="photo-ph">PHOTO<span>Qual flight</span></div>
             </div>
 
             <p class="kicker">Campaign timeline</p>
-            <ul class="timeline">
+            <ul class="timeline reveal">
               <li class="current"><span class="node"></span><div class="t-title">Build — parts list, jigs, fins</div><div class="t-meta">Active · summer–fall 2026</div><div class="t-desc">Master BOM, engine-mount alignment jigs, fiberglass fin sets, control-sleeve electronics.</div></li>
               <li><span class="node"></span><div class="t-title">Qualification window 1</div><div class="t-meta">Oct 1–31, 2026</div><div class="t-desc">First NAR-observed qualification flight attempts.</div></li>
               <li><span class="node"></span><div class="t-title">Qualification window 2</div><div class="t-meta">Nov 1–30, 2026</div><div class="t-desc">Second qualification attempts; refine toward target apogee/time.</div></li>
@@ -789,7 +876,7 @@
           </div>
 
           <div>
-            <div class="panel" style="margin-bottom:20px;">
+            <div class="panel reveal" style="margin-bottom:22px;">
               <p class="kicker">At a glance</p>
               <ul class="spec">
                 <li><span class="k">Program</span><span class="v">ARC standalone</span></li>
@@ -801,7 +888,7 @@
                 <li><span class="k">Status</span><span class="v accent">Build · pre-qual</span></li>
               </ul>
             </div>
-            <div class="panel">
+            <div class="panel reveal">
               <p class="kicker">Competition</p>
               <div class="table-wrap" style="border:none;">
                 <table class="comp" style="min-width:0;">
@@ -812,7 +899,7 @@
                   </tbody>
                 </table>
               </div>
-              <p style="margin:16px 0 0;"><a href="#timeline">See full timeline →</a></p>
+              <p style="margin:18px 0 0;"><a href="#timeline">See full timeline →</a></p>
             </div>
           </div>
         </div>
@@ -832,19 +919,19 @@
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <div class="team-grid">
-          <div class="member">
+          <div class="member reveal">
             <!-- TODO: replace initials avatar with a real headshot -->
             <div class="avatar">KG</div>
             <div>
               <h3>Kanishk Gilhotra</h3>
-              <div class="m-role">Founder &amp; Lead</div>
+              <div class="m-role">Aerodynamical Engineer + Founder + Lead</div>
               <p>Integration, program management, and research lead — owns STRATOS control loops and the CALIBER sim, and serves as cert/launch pilot.</p>
             </div>
           </div>
-          <div class="member">
+          <div class="member reveal">
             <div class="avatar">N</div>
             <div>
               <h3>Niketh</h3>
@@ -852,7 +939,7 @@
               <p>CAD, printing, and the CHRONOS ARC rocket; control-sleeve electronics, launch-ops support, and FLOWTECH wind-tunnel co-build.</p>
             </div>
           </div>
-          <div class="member">
+          <div class="member reveal">
             <div class="avatar">MS</div>
             <div>
               <h3>Mugunthsrikanth Saravanakumar</h3>
@@ -860,7 +947,7 @@
               <p>SYNAPSE arm assembly, electronics, and sEMG hardware; documentation, and Conrad Challenge lead.</p>
             </div>
           </div>
-          <div class="member">
+          <div class="member reveal">
             <div class="avatar">IG</div>
             <div>
               <h3>Inba Gururaj</h3>
@@ -870,8 +957,8 @@
           </div>
         </div>
 
-        <div class="contact" style="margin-top:40px;">
-          <p class="kicker">Join / collaborate</p>
+        <div class="contact reveal" style="margin-top:44px;">
+          <p class="kicker" style="justify-content:center;">Join / collaborate</p>
           <h2>Want to build with us?</h2>
           <p>We're always open to teammates, mentors, and sponsors. Reach out and tell us what you're into.</p>
           <div class="social">
@@ -895,11 +982,11 @@
       </div>
     </header>
 
-    <section class="block" style="padding-top:8px;">
+    <section class="block" style="padding-top:12px;">
       <div class="container">
         <!-- Dates: Companion_Timeline_v1.md §1–§2 + SOURCE_BRIEF.md §3.
              Confirm every "~"/window date with the organizer. -->
-        <div class="table-wrap">
+        <div class="table-wrap reveal">
           <table class="comp">
             <thead><tr><th>Date</th><th>Deadline / milestone</th><th>Project</th><th>Type</th></tr></thead>
             <tbody>
@@ -947,46 +1034,72 @@
             </tbody>
           </table>
         </div>
-        <p class="dim" style="font-family:var(--mono);font-size:0.8rem;margin-top:16px;">
+        <p class="dim" style="font-family:var(--mono);font-size:0.8rem;margin-top:18px;">
           Legend — <span class="warn">⚑ hard deadline</span> · <span class="warn">amber date</span>: confirmed · <span class="dim">~ / window</span>: approximate, confirm with organizer. ISSDC and Samsung Solve for Tomorrow run on rolling windows not yet fixed.
         </p>
       </div>
     </section>
   </section>
+  </main>
 
   <!-- ================= FOOTER ================= -->
   <footer class="site">
     <div class="footer-inner">
-      <span class="fbrand">◇ PROJECT FLUX</span>
+      <span class="fbrand">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-30 24 24)" stroke="#6aa1ff" stroke-width="1.6" opacity="0.5"/>
+          <circle cx="38.4" cy="15.7" r="2" fill="#6aa1ff"/>
+          <path d="M24 10 L35 35 L24 29 L13 35 Z" stroke="#6aa1ff" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M15 24 H33" stroke="#6aa1ff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        PROJECT FLUX
+      </span>
       <span class="fnote">Single-file static site · no backend · built to fly // © 2026</span>
     </div>
   </footer>
 
-  <!-- ================= ROUTER + NAV JS ================= -->
+  <!-- ================= ROUTER + NAV + MOTION JS ================= -->
   <script>
   (function(){
     var VIEWS = ['home','stratos','synapse','phasar','caliber','flowtech','chronos','team','timeline'];
     var linksWrap = document.querySelector('.nav-links');
     var toggle = document.querySelector('.nav-toggle');
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // --- Scroll reveal (IntersectionObserver) ---
+    var io = null;
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }
+    function wireReveals(scope){
+      var els = (scope || document).querySelectorAll('.reveal:not(.in)');
+      els.forEach(function(el, i){
+        if (!io){ el.classList.add('in'); return; }
+        el.style.transitionDelay = Math.min(i * 55, 280) + 'ms';
+        io.observe(el);
+      });
+    }
 
     function route(){
       var raw = (location.hash || '#home').slice(1);
       var view = VIEWS.indexOf(raw) >= 0 ? raw : 'home';
-      // show the matching view, hide the rest
       document.querySelectorAll('.view').forEach(function(v){
         v.hidden = (v.id !== 'view-' + view);
       });
-      // active nav link
       document.querySelectorAll('.nav-links a').forEach(function(a){
         a.classList.toggle('active', a.getAttribute('href') === '#' + view);
       });
-      // close mobile menu on navigate
       if (linksWrap) linksWrap.classList.remove('open');
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
-      // unknown hash that matches an in-page anchor (e.g. #projects) → scroll to it
+      var active = document.getElementById('view-' + view);
+      if (active) wireReveals(active);
       if (VIEWS.indexOf(raw) < 0) {
         var el = document.getElementById(raw);
-        if (el) { el.scrollIntoView({behavior:'smooth'}); return; }
+        if (el) { el.scrollIntoView({behavior: prefersReduced ? 'auto' : 'smooth'}); return; }
       }
       window.scrollTo(0, 0);
     }
@@ -1000,6 +1113,97 @@
 
     window.addEventListener('hashchange', route);
     route(); // initial
+
+    // --- Cinematic hero canvas: drifting particles + orbital arcs ---
+    (function heroCanvas(){
+      if (prefersReduced) return;
+      var canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w, h, dpr, particles = [], raf = null, running = true;
+
+      function size(){
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = canvas.getBoundingClientRect();
+        w = rect.width; h = rect.height;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function seed(){
+        var count = Math.round(Math.min(70, Math.max(28, w / 20)));
+        particles = [];
+        for (var i = 0; i < count; i++){
+          particles.push({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+            r: Math.random() * 1.6 + 0.5,
+            a: Math.random() * 0.5 + 0.25
+          });
+        }
+      }
+      function orbits(t){
+        var cx = w * 0.72, cy = h * 0.32;
+        for (var k = 0; k < 2; k++){
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(-0.5 + k * 0.55 + Math.sin(t / 9000 + k) * 0.05);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 150 + k * 74, 52 + k * 26, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(106,161,255,' + (0.10 - k * 0.03) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          var ang = t / (2600 + k * 1400) + k * 2;
+          var nx = Math.cos(ang) * (150 + k * 74);
+          var ny = Math.sin(ang) * (52 + k * 26);
+          ctx.beginPath();
+          ctx.arc(nx, ny, 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(140,186,255,0.7)';
+          ctx.shadowColor = 'rgba(77,139,255,0.9)';
+          ctx.shadowBlur = 8;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      function frame(t){
+        if (!running) return;
+        ctx.clearRect(0, 0, w, h);
+        orbits(t);
+        for (var i = 0; i < particles.length; i++){
+          var p = particles[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(150,185,240,' + p.a + ')';
+          ctx.fill();
+          for (var j = i + 1; j < particles.length; j++){
+            var q = particles[j];
+            var dx = p.x - q.x, dy = p.y - q.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 12000){
+              var o = (1 - d2 / 12000) * 0.18;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = 'rgba(90,140,220,' + o + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      function start(){ if (!raf){ running = true; raf = requestAnimationFrame(frame); } }
+      function stop(){ running = false; if (raf){ cancelAnimationFrame(raf); raf = null; } }
+
+      size(); seed();
+      start();
+      window.addEventListener('resize', function(){ size(); seed(); });
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) stop(); else start();
+      });
+    })();
   })();
   </script>
 </body>
